@@ -2,9 +2,12 @@
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import FeaturedBuild from "../components/FeaturedBuild.astro";
 import SkillMatrix from "../components/SkillMatrix.astro";
 import ResumeSection from "../components/ResumeSection.astro";
 import { siteConfig } from "../content/site";
+
+const spotlight = siteConfig.projects.find((p) => p.enabled && p.media?.film);
 ---
 
 <Layout title="Portfolio" showPreloader={true}>
@@ -123,8 +126,9 @@ import { siteConfig } from "../content/site";
         </div>
         <p class="text-sm text-muted max-w-sm">Interdisciplinary case studies with methodology, results, and working code.</p>
       </div>
+      {spotlight && <FeaturedBuild project={spotlight} />}
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {siteConfig.projects.filter(p => p.enabled).map((project) => (
+        {siteConfig.projects.filter(p => p.enabled && p !== spotlight).map((project) => (
           <div class="scroll-reveal">
             <ProjectCard project={project} />
           </div>

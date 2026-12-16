@@ -10,6 +10,11 @@ export interface Project {
     enabled: boolean;
     heroImage?: string;
     gallery?: string[];
+    liveUrl?: string;
+    media?: {
+        film?: { src: string; poster: string; title: string };
+        clips?: { src: string; poster: string; title: string; caption: string }[];
+    };
     details: {
         problem: string;
         objectives: string[];
@@ -139,25 +144,34 @@ export const siteConfig: SiteConfig = {
                 ]
             },
             {
-                title: "Advisor (Former Vice President)",
-                organization: "Anirveda PDEU - Technical Club",
-                period: "Jun 2025 - Present",
+                title: "Advisor",
+                organization: "Anirveda PDEU",
+                period: "Jun 2026 - Present",
                 type: "Leadership",
                 details: [
-                    "Set the strategy and operating roadmap for a 50+ member technical club",
-                    "Coordinated 7 sub-committees: Technical, Design, PR, Logistics, Finance, Content and Outreach",
-                    "Delivered the club's flagship events → BREACH Hackathon (200+ participants) and the INTROVIA technical fest",
+                    "Advise the current committee on event planning and club operations after my term as Vice President"
+                ]
+            },
+            {
+                title: "Vice President",
+                organization: "Anirveda PDEU",
+                period: "Jul 2025 - Jun 2026",
+                type: "Leadership",
+                details: [
+                    "Set the club's strategy and yearly operating roadmap",
+                    "Coordinated the Technical, Design, PR, Logistics, Finance, Content and Outreach sub-committees",
+                    "Delivered the club's flagship events: the BREACH Hackathon and the INTROVIA technical fest",
                     "Resolved conflicts between committees to keep cross-functional teams aligned"
                 ]
             },
             {
-                title: "Head - Graphic Design & Video Editing",
+                title: "Graphic Design and Video Editing Head",
                 organization: "Anirveda PDEU",
-                period: "Sep 2024 - Jun 2025",
+                period: "Jul 2024 - Jun 2025",
                 type: "Creative Direction",
                 details: [
                     "Defined the club's visual identity → one consistent brand across every touchpoint",
-                    "Mentored 15+ designers and video editors → the team worked to professional workflows",
+                    "Mentored designers and video editors in professional workflows",
                     "Produced aftermovies and promotional content → coverage for university events",
                     "Streamlined the creative pipeline → assets delivered on time through busy event cycles"
                 ]
@@ -299,13 +313,13 @@ export const siteConfig: SiteConfig = {
         soft: [
             {
                 name: "Leadership & Team Management",
-                evidence: "As Vice President of Anirveda PDEU, I directly manage 7 sub-committees comprising 50+ members. I architect the club's long-term vision, resolve inter-team conflicts, and ensure cross-functional synergy across diverse technical and creative teams.",
-                artefact: "Successfully orchestrated BREACH Hackathon and INTROVIA - flagship events requiring coordination across logistics, design, PR, and technical tracks."
+                evidence: "As Vice President of Anirveda PDEU (Jul 2025 to Jun 2026), I set the club's roadmap, coordinated its Technical, Design, PR, Logistics, Finance, Content and Outreach sub-committees and resolved conflicts between teams. Now the club's Advisor.",
+                artefact: "Delivered the BREACH Hackathon and INTROVIA, flagship events that needed logistics, design, PR and technical tracks to work together."
             },
             {
                 name: "Visual Communication",
-                evidence: "Defined the complete visual language and brand identity for Anirveda. Mentored 15+ designers in design principles, motion typography, and digital workflows. Produced high-production aftermovies and promotional content.",
-                artefact: "Over 50+ unique digital and print design assets produced across multiple organizations."
+                evidence: "Defined the complete visual language and brand identity for Anirveda. Mentored designers in design principles, motion typography and digital workflows. Produced high-production aftermovies and promotional content.",
+                artefact: "Digital and print design assets produced for several student organisations."
             },
             {
                 name: "Public Speaking & Presentation",
@@ -319,7 +333,7 @@ export const siteConfig: SiteConfig = {
         creative: [
             {
                 name: "Graphic Design",
-                evidence: "50+ professional-grade design assets created for clubs and organizations. Expert in Figma, Canva Pro, and Adobe Creative Suite. Specialties include event posters, social media campaigns, and brand identity systems.",
+                evidence: "Professional design assets created for clubs and organisations. Expert in Figma, Canva Pro, and Adobe Creative Suite. Specialties include event posters, social media campaigns, and brand identity systems.",
                 artefact: "Designed complete brand identity for Anirveda PDEU - color palette, typography system, visual guidelines, merchandise templates."
             },
             {
@@ -536,66 +550,63 @@ def execute_step(step, serial_port, can_monitor):
         },
         {
             id: "kairo-ai-productivity",
-            title: "KAIRO: AI Productivity Dashboard with Web Audio Focus Modes",
+            title: "KAIRO: Calm Focus & Study Workspace",
             domainTags: ["Web App", "AI Integration", "UX Engineering"],
-            tools: ["React", "TypeScript", "Tailwind CSS", "Gemini AI", "Web Audio API"],
-            shortDescription: "A productivity dashboard featuring AI-driven task breakdown and an embedded real-time audio brainwave entrainment engine.",
+            tools: ["React", "TypeScript", "Vite", "Web Audio API", "Cloudflare Workers"],
+            shortDescription: "A local-first focus and study app: Pomodoro dial, folder-tree tasks, an ambient sound studio, flashcards and a year-long focus record. Free, no account, works offline.",
             highlights: [
-                "Used Gemini AI to break goals into actionable steps automatically",
-                "Built a binaural-beat generator with the Web Audio API → audio matched to each work state",
-                "Kept all state local with Zustand and LocalStorage → user data stays on the device"
+                "Built a drag-to-set analog focus dial with keyboard shortcuts → every session banks its minutes to a task",
+                "Built an ambient studio with 82 soundscapes, lofi radio and a Web Audio binaural/noise synth → sounds cached for offline play",
+                "Connected KAIRO to AI chat assistants → plan an exam, turn notes into flashcards, ask what is due today",
+                "Tracked focus over 371 days with streaks and .ics export → progress visible at a glance"
             ],
-            links: [],
+            links: [
+                { label: "Open KAIRO (live app)", url: "https://kairo.makekairo.workers.dev" },
+                { label: "Case Study", url: "/projects/kairo-ai-productivity" }
+            ],
+            liveUrl: "https://kairo.makekairo.workers.dev",
+            media: {
+                film: { src: "/projects/kairo/launch-film.mp4", poster: "/projects/kairo/launch-film-poster.jpg", title: "KAIRO launch film" },
+                clips: [
+                    { src: "/projects/kairo/ai-features.mp4", poster: "/projects/kairo/ai-features-poster.jpg", title: "AI chat + KAIRO", caption: "Plan an exam, make flashcards, see what is due" },
+                    { src: "/projects/kairo/explainer.mp4", poster: "/projects/kairo/explainer-poster.jpg", title: "How KAIRO works", caption: "Three steps on the real app, in 50 seconds" }
+                ]
+            },
             featured: true,
             enabled: true,
             details: {
-                problem: "Traditional productivity tools track tasks but fail to manage cognitive load or biological focus. Users often struggle with large abstract tasks and environmental distractions.",
+                problem: "Study tools are split across a timer app, a to-do list, a music tab and a flashcard deck. Every switch costs focus. KAIRO puts one project, one task and one moment on screen, and keeps everything else out of the way.",
                 objectives: [
-                    "Develop a local-first React dashboard that eliminates context switching.",
-                    "Integrate Google's Gemini AI to automatically deconstruct complex goals into actionable micro-tasks.",
-                    "Implement a Web Audio API-based DJ system to synthesize focusing binaural beats (Alpha/Beta waves) depending on the task type."
+                    "Make starting a focus session a single gesture: drag the dial, press Space.",
+                    "Tie every minute of focus to a real task so progress is measurable.",
+                    "Give sound its own studio: ambient layers, lofi radio and a synthesizer, playable offline.",
+                    "Keep data on the device: no account, no telemetry, works offline.",
+                    "Let AI chat assistants read and add study plans, flashcards and sessions."
                 ],
                 methodology: [
-                    "UI Construction: Designed a highly visual 'Bento Box' layout using Tailwind CSS.",
-                    "AI Analysis: Used the Gemini API to rapidly categorize workloads into deep focus vs creative tasks.",
-                    "Audio Engine: Generated uncompressed raw sine wave oscillators matched precisely to cognitive enhancement frequencies (e.g. 14Hz Beta)."
+                    "Focus: an analog SVG dial set by dragging (1 to 60 min), Space/S/R/E shortcuts, and a deep-focus mode that pauses when the tab is hidden.",
+                    "Tasks: folder-tree sidebar with resizable width and nested subtasks; data is versioned, normalized and clamped on every load.",
+                    "Audio: Web Audio API binaural beats, isochronic pulses and pink/brown/white noise, plus 82 ambient soundscapes cached with CacheStorage.",
+                    "Study: spaced-repetition flashcards and exam plans that AI chat assistants can create through KAIRO's own connector.",
+                    "Progress: a 371-day heatmap, streaks, weekly bars, top tasks and RFC 5545 .ics calendar export.",
+                    "Design: a single Washi stylesheet (sumi ink on washi paper, vermilion only for the active element), reduced-motion support and keyboard navigation."
                 ],
                 results: [
-                    "Drastically reduced user paralysis on starting large projects.",
-                    "Created an immersive flow-state environment seamlessly managed within a single browser tab.",
-                    "Optimized the AI response time to near-instant task generation."
+                    "Live and free at kairo.makekairo.workers.dev, with no account needed.",
+                    "Works offline once sounds are cached.",
+                    "Launch film, AI-features clip and explainer produced for the release."
                 ],
                 visuals: [
-                    "UI Dashboard Overview",
-                    "Task Breakdown Flow",
-                    "Audio DJ Frequency Control Panel"
+                    "Launch film",
+                    "AI chat + KAIRO clip",
+                    "Explainer clip"
                 ],
                 challenges: [
-                    "Balancing AI latency with real-time audio synthesis required careful async state management.",
-                    "Browser audio policies (autoplay restrictions) necessitated creative user-interaction-gated audio initialization.",
-                    "Designing a UI that was both informationally dense and aesthetically calming required multiple iteration cycles."
+                    "Browser autoplay rules meant audio could only start after a user gesture, so playback is gated behind the first interaction.",
+                    "Switching sound layers without clicks or pops needed careful gain ramps in the Web Audio graph.",
+                    "Keeping a dense tool calm required one accent colour, reserved for whatever is active right now."
                 ],
-                interdisciplinaryAnalysis: "KAIRO integrates computer science (React, state management), cognitive neuroscience (brainwave entrainment theory), AI/ML (Gemini API), and audio engineering (Web Audio API synthesis). This project demonstrates how software engineering can bridge psychology and technology to create tools that enhance human performance.",
-                codeSnippet: {
-                    language: "tsx",
-                    filename: "App.tsx",
-                    code: `useEffect(() => {
-    if (activeTask && audioSettings.engineEnabled) {
-      console.log("Analyzing task:", activeTask.name);
-      analyzeBrainwaveMode(activeTask.name).then(mode => {
-        console.log("Setting mode to:", mode);
-        setActiveMode(mode);
-        // Automate mixing console
-        setAudioSettings(prev => {
-          let freq = 14; // Beta (Focus)
-          if (mode === 'creativity') freq = 10; // Alpha
-          if (mode === 'deep') freq = 6; // Theta
-          return { ...prev, beatFrequency: freq };
-        });
-      });
-    }
-  }, [activeTask?.name, audioSettings.engineEnabled]);`
-                }
+                interdisciplinaryAnalysis: "KAIRO joins front-end engineering (React, TypeScript, state that survives reloads), signal processing (Web Audio synthesis of binaural beats and coloured noise), learning science (spaced repetition) and visual design (a single restrained design system). It is the clearest example of my habit of building the tool I need and then shaping it so other people can use it."
             }
         },
         {
@@ -646,8 +657,8 @@ def execute_step(step, serial_port, can_monitor):
             tools: ["Figma", "Illustrator", "After Effects"],
             shortDescription: "Complete visual identity and event branding for Anirveda PDEU from the start of the 24-25 committee reveal to just before the 25-26 reveal.",
             highlights: [
-                "Led 15+ designers → one consistent identity across the whole committee term",
-                "Defined the brand for a 200+ attendee hackathon → every touchpoint designed in one visual language",
+                "Set the visual direction for the design team → one consistent identity across the whole committee term",
+                "Defined the brand for the club's hackathon → every touchpoint designed in one visual language",
                 "Produced aftermovies and motion typography → event recaps published on Instagram"
             ],
             links: [
@@ -668,9 +679,8 @@ def execute_step(step, serial_port, can_monitor):
                     "Created motion graphics templates to reduce video production turnaround."
                 ],
                 results: [
-                    "Successfully rebranded the club, leading to a 40% increase in event registrations.",
-                    "Secured multiple high-tier sponsors due to professional presentation.",
-                    "Established a design culture that prioritizes pixel-perfect execution."
+                    "Kept one visual identity from the 2024-25 committee reveal to the 2025-26 reveal.",
+                    "Published aftermovies and event recaps on the club's Instagram."
                 ],
                 visuals: [],
                 interdisciplinaryAnalysis: "This role required blending creative intuition with engineering precision. Design systems are fundamentally similar to software architectures - they require modularity, reusability, and clear documentation. Managing the design team involved agile methodologies, sprint planning, and version control (via Figma), demonstrating that engineering principles apply directly to creative domains."
@@ -683,24 +693,31 @@ def execute_step(step, serial_port, can_monitor):
             location: "Gandhinagar, Gujarat",
             roles: [
                 {
-                    title: "Advisor (Former Vice President)",
-                    category: "Leadership & Strategy",
-                    date: "Jun 2025 - Present",
+                    title: "Advisor",
+                    category: "Leadership",
+                    date: "Jun 2026 - Present",
                     details: [
-                        "Architecting the club's long-term vision and operational roadmap.",
-                        "Directly managing 7 distinct sub-committees to ensure cross-functional synergy.",
-                        "Spearheading flagship events like BREACH Hackathon and INTROVIA.",
-                        "Overseeing resource allocation and strategic organizational growth."
+                        "Advise the current committee on event planning and club operations."
                     ]
                 },
                 {
-                    title: "Graphic Design Head & Contributor",
+                    title: "Vice President",
+                    category: "Leadership & Strategy",
+                    date: "Jul 2025 - Jun 2026",
+                    details: [
+                        "Set the club's strategy and yearly operating roadmap.",
+                        "Coordinated the Technical, Design, PR, Logistics, Finance, Content and Outreach sub-committees.",
+                        "Delivered the BREACH Hackathon and the INTROVIA technical fest."
+                    ]
+                },
+                {
+                    title: "Graphic Design and Video Editing Head",
                     category: "Creative Direction",
-                    date: "Sep 2023 - Jun 2025",
+                    date: "Jul 2024 - Jun 2025",
                     details: [
                         "Defined the visual language and brand identity for the entire organization.",
-                        "Mentored a team of 15+ designers and video editors.",
-                        "Produced high-production value aftermovies, promotional reels, and 50+ unique digital assets."
+                        "Mentored designers and video editors.",
+                        "Produced aftermovies, promotional reels and digital assets."
                     ]
                 }
             ]
@@ -726,13 +743,11 @@ def execute_step(step, serial_port, can_monitor):
     collaborativeExperiences: [
         {
             title: "BREACH Hackathon - Cross-Functional Event Leadership",
-            context: "As Vice President of Anirveda, I co-led the organization of BREACH - a multi-day hackathon involving 200+ participants, industry judges, and corporate sponsors.",
+            context: "As Vice President of Anirveda, I helped organise BREACH, a multi-day hackathon with industry judges and corporate sponsors.",
             role: "Event Architect & Cross-Committee Coordinator",
-            teamDynamics: "The organizing team comprised 7 sub-committees (Technical, Design, PR, Logistics, Finance, Content, Outreach) with over 50 active members. Each committee had different priorities and working styles - the design team operated on tight creative deadlines while logistics needed long lead times.",
+            teamDynamics: "The organising team spanned the Technical, Design, PR, Logistics, Finance, Content and Outreach sub-committees. Each committee had different priorities and working styles - the design team operated on tight creative deadlines while logistics needed long lead times.",
             conflictResolution: "A significant conflict arose when the PR team's social media timeline clashed with the design team's capacity. The PR team wanted daily content drops, but the design complexity required more time per asset. I mediated by restructuring the content calendar into 'heavyweight' (quality pieces) and 'lightweight' (quick template-based posts) tiers, satisfying both quality standards and posting frequency. This taught me that effective conflict resolution isn't about choosing sides - it's about reframing the problem.",
             achievements: [
-                "Successfully executed a multi-day event with zero critical issues",
-                "Achieved 40% increase in participant registrations over the previous year",
                 "Established a reusable operational framework for future events",
                 "Built strong cross-committee relationships that improved club collaboration long-term"
             ]

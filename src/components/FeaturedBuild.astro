@@ -1,0 +1,140 @@
+---
+import type { Project } from "../content/site";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const film = project.media?.film;
+const clips = project.media?.clips ?? [];
+const caseStudy = `/projects/${project.id}`;
+const features = [
+  { t: "Focus dial", d: "Drag to set 1 to 60 minutes. Space to start." },
+  { t: "Tasks that count", d: "Folder-tree tasks and subtasks. Every session banks its minutes." },
+  { t: "Sound studio", d: "82 soundscapes, lofi radio and a Web Audio synth. Plays offline." },
+  { t: "Study mode", d: "Spaced-repetition flashcards and exam plans." },
+  { t: "Works with your AI chat", d: "Plan an exam, turn notes into flashcards, ask what is due." },
+  { t: "A year of focus", d: "371-day heatmap, streaks and calendar export." },
+];
+---
+
+<div class="featured-build scroll-reveal mb-16" data-featured>
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+    <div>
+      <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-primary mb-3">
+        <span class="relative flex w-2 h-2">
+          <span class="absolute inset-0 rounded-full bg-primary/60 motion-safe:animate-ping"></span>
+          <span class="relative w-2 h-2 rounded-full bg-primary"></span>
+        </span>
+        Featured build · Live
+      </span>
+      <h3 class="text-4xl md:text-5xl font-display font-bold text-heading tracking-tight">KAIRO</h3>
+      <p class="text-lg text-text/80 mt-2 max-w-xl">A calm focus and study workspace. One project, one task, one moment at a time.</p>
+      <div class="flex flex-wrap gap-2 mt-4">
+        {project.tools.map((t) => (
+          <span class="px-2 py-1 text-[10px] font-mono text-muted uppercase tracking-widest border border-border/40 bg-surface/50 rounded">{t}</span>
+        ))}
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      {project.liveUrl && (
+        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="group px-6 py-3 bg-primary text-white hover:bg-primary/90 font-semibold rounded-lg transition-all hover:-translate-y-0.5 shadow-lg shadow-primary/20 inline-flex items-center gap-2">
+          Open KAIRO
+          <svg class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H8M17 7v9"></path></svg>
+        </a>
+      )}
+      <a href={caseStudy} class="px-6 py-3 bg-surface border border-border text-heading font-semibold rounded-lg transition-all hover:-translate-y-0.5 hover:border-primary/30">
+        Case study
+      </a>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+    {film && (
+      <figure class="lg:col-span-8 relative rounded-2xl overflow-hidden border border-border/40 bg-black shadow-2xl shadow-primary/5">
+        <video
+          class="w-full aspect-video object-cover"
+          src={film.src}
+          poster={film.poster}
+          muted
+          loop
+          playsinline
+          controls
+          preload="none"
+          data-autoplay-in-view
+          aria-label={film.title}
+        ></video>
+        <figcaption class="sr-only">{film.title}</figcaption>
+      </figure>
+    )}
+
+    <div class="lg:col-span-4 glass-card p-6 flex flex-col">
+      <ul class="flex-1 flex flex-col justify-between gap-3">
+        {features.map((f) => (
+          <li class="flex gap-3">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+            <span class="text-sm"><span class="text-heading font-semibold">{f.t}.</span> <span class="text-text/70">{f.d}</span></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  {clips.length > 0 && (
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-5">
+      {clips.map((c) => (
+        <figure class="glass-card p-3 flex flex-col">
+          <div class="relative mx-auto w-full max-w-[260px] rounded-[1.6rem] overflow-hidden border-4 border-border/60 bg-black aspect-[9/16]">
+            <video class="w-full h-full object-cover" src={c.src} poster={c.poster} controls playsinline preload="none" aria-label={c.title}></video>
+          </div>
+          <figcaption class="px-1 pt-3">
+            <p class="text-sm font-semibold text-heading">{c.title}</p>
+            <p class="text-xs text-muted mt-0.5">{c.caption}</p>
+          </figcaption>
+        </figure>
+      ))}
+      <div class="glass-card p-6 sm:col-span-2 flex flex-col justify-between">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-[0.2em] text-primary mb-3">Why I built it</p>
+          <p class="text-text/80 leading-relaxed">{project.details.problem}</p>
+          <ol class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-3">
+            {[
+              ["Pick one task", "From the folder tree, or let your AI chat plan it."],
+              ["Drag the dial", "Set the time, press Space, sound fades in."],
+              ["Bank the minutes", "Each session adds to the task and your year of focus."],
+            ].map(([t, d], i) => (
+              <li class="rounded-xl border border-border/40 bg-surface/40 p-4">
+                <p class="text-xs font-mono text-primary">Step {i + 1}</p>
+                <p class="text-sm font-semibold text-heading mt-1">{t}</p>
+                <p class="text-xs text-muted mt-1 leading-relaxed">{d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="grid grid-cols-3 gap-3 mt-6">
+          <div><p class="text-2xl font-display font-bold text-heading">Free</p><p class="text-xs text-muted mt-0.5">no account</p></div>
+          <div><p class="text-2xl font-display font-bold text-heading">Offline</p><p class="text-xs text-muted mt-0.5">local-first data</p></div>
+          <div><p class="text-2xl font-display font-bold text-heading">82</p><p class="text-xs text-muted mt-0.5">ambient sounds</p></div>
+        </div>
+      </div>
+    </div>
+  )}
+</div>
+
+<script>
+  // Play the launch film muted only while it is on screen; respect reduced motion.
+  function initFeaturedVideos() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const vids = document.querySelectorAll<HTMLVideoElement>("[data-autoplay-in-view]");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.4 });
+    vids.forEach((v) => io.observe(v));
+  }
+  document.addEventListener("astro:page-load", initFeaturedVideos);
+</script>
