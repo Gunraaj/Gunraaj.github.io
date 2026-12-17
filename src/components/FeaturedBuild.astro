@@ -112,7 +112,23 @@ const features = [
             ))}
           </ol>
         </div>
-        <div class="grid grid-cols-3 gap-3 mt-6">
+        <div class="mt-6">
+          <p class="text-sm font-medium text-primary mb-3">Runs from the keyboard</p>
+          <ul class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {[
+              ["Space", "Start"],
+              ["S", "Skip"],
+              ["R", "Reset"],
+              ["E", "+5 min"],
+            ].map(([k, d]) => (
+              <li class="flex items-center gap-3 rounded-xl border border-border/40 bg-surface/40 px-3 py-3">
+                <kbd class="min-w-[2.25rem] px-2 py-1 text-center text-xs font-mono text-heading rounded-md border border-border border-b-2 bg-background">{k}</kbd>
+                <span class="text-sm text-text">{d}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="grid grid-cols-3 gap-3 mt-6 pt-6 border-t border-border/40">
           <div><p class="text-2xl font-display font-bold text-heading">Free</p><p class="text-xs text-muted mt-0.5">no account</p></div>
           <div><p class="text-2xl font-display font-bold text-heading">Offline</p><p class="text-xs text-muted mt-0.5">local-first data</p></div>
           <div><p class="text-2xl font-display font-bold text-heading">82</p><p class="text-xs text-muted mt-0.5">ambient sounds</p></div>
