@@ -14,7 +14,7 @@ const allTags = Array.from(new Set(allProjects.flatMap(p => p.domainTags))).sort
       <h2 class="text-muted mb-4 font-medium">Filter by domain</h2>
       <div class="flex flex-wrap gap-3" id="filters">
         <button
-          class="filter-btn active px-4 py-2 rounded-full text-sm font-medium bg-primary text-background border border-primary transition-all"
+          class="filter-btn active px-4 py-2 rounded-full text-sm font-medium bg-primary text-background border border-primary transition-colors"
           aria-pressed="true"
           data-filter="all"
         >
@@ -22,7 +22,7 @@ const allTags = Array.from(new Set(allProjects.flatMap(p => p.domainTags))).sort
         </button>
         {allTags.map((tag) => (
           <button
-            class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-surface text-text border border-border hover:border-primary hover:text-heading transition-all"
+            class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-surface text-text border border-border hover:border-primary hover:text-heading transition-colors"
             aria-pressed="false"
             data-filter={tag}
           >

@@ -203,7 +203,7 @@ export const siteConfig: SiteConfig = {
             { role: "Event Organizing Volunteer", org: "PDEU Technical Fests", description: "Coordinated logistics and visual assets for university-level technical festivals." }
         ],
         coCurricular: [
-            { activity: "BREACH Hackathon Co-organizer", description: "Spearheaded the flagship hackathon of Anirveda, managing cross-functional teams from ideation to execution." },
+            { activity: "BREACH Hackathon Co-organizer", description: "Co-organised Anirveda's flagship hackathon, coordinating cross-functional teams from the first idea to event day." },
             { activity: "INTROVIA Event Lead", description: "Directed the visual and operational framework for Anirveda's premier technical event series." },
             { activity: "Smart Home Automation Project", description: "Designed and deployed a complete Home Assistant-based automation system with custom dashboards, scripts, and integrations - a personal project that blends IoT, UI design, and systems engineering." }
         ],
@@ -508,7 +508,7 @@ def execute_step(step, serial_port, can_monitor):
             title: "PM-BLDC Motor Speed Control using ANN + PI",
             domainTags: ["Electrical Machines", "Control Systems", "AI"],
             tools: ["MATLAB", "Simulink"],
-            shortDescription: "Hybrid ANN + PI controller for closed-loop speed control of PM-BLDC motor.",
+            shortDescription: "ANN speed controller for a PM-BLDC motor, compared against a PI baseline in MATLAB/Simulink.",
             highlights: [
                 "Closed the motor speed loop in MATLAB/Simulink",
                 "Trained a 3-8-1 ANN on about 25,000 samples and compared it with the PI controller → 20 ms rise time, 0% overshoot on the tested transient (in simulation)",
@@ -521,13 +521,13 @@ def execute_step(step, serial_port, can_monitor):
                 problem: "Classic PI controllers degrade under nonlinearities, parameter variations, and shifting load dynamics in BLDC motors. A rigid system cannot adapt to physical wear or heat.",
                 objectives: [
                     "Build an accurate motor model and baseline PI controller to establish a performance floor.",
-                    "Train an Artificial Neural Network (ANN) to assist and dynamically tune the control loop.",
-                    "Compare classical PI vs the Hybrid approach across severe disturbance and load step scenarios."
+                    "Train a 3-8-1 ANN controller on data generated with the PI baseline.",
+                    "Compare the ANN controller with the PI controller on the same motor model."
                 ],
                 methodology: [
                     "Data Collection: Ran extensive Simulink simulations with the baseline PI controller to generate training data.",
                     "ANN Architecture: Designed a 3-8-1 feedforward network trained on about 25,000 samples from the PI baseline.",
-                    "Integration: Embedded the trained ANN back into the primary control loop to adjust parameters in real-time."
+                    "Integration: Placed the trained ANN in the speed loop and compared its step response with the PI controller."
                 ],
                 results: [
                     "In simulation: 20 ms rise time and 0% overshoot on the tested speed transient.",
@@ -535,7 +535,7 @@ def execute_step(step, serial_port, can_monitor):
                     "Compared directly against the PI controller on the same model."
                 ],
                 visuals: [
-                    "Hybrid Control Architecture Diagram",
+                    "Control architecture diagram",
                     "Speed response vs setpoint tracking plot",
                     "Disturbance rejection characteristics",
                     "ANN Loss Curve and Error distribution"

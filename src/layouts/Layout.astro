@@ -230,7 +230,7 @@ const {
 				id="easter-egg-text"
 				class="relative text-6xl md:text-9xl font-serif italic text-white drop-shadow-[0_0_30px_rgba(255,255,255,0.8)] scale-0 transition-transform duration-500 select-none"
 			>
-				⚡ PLUS ULTRA ⚡
+				PLUS ULTRA
 			</div>
 		</div>
 
@@ -332,11 +332,11 @@ const {
 						const textSpan = btn.querySelector('.copy-text');
 						if (textSpan) {
 							const originalText = textSpan.innerText;
-							textSpan.innerText = "Copied!";
+							textSpan.innerText = "Copied";
 							setTimeout(() => textSpan.innerText = originalText, 2000);
 						} else {
 							const originalText = btn.innerText;
-							btn.innerText = "Copied!";
+							btn.innerText = "Copied";
 							setTimeout(() => btn.innerText = originalText, 2000);
 						}
 					});

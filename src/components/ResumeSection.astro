@@ -8,7 +8,7 @@ import { siteConfig } from "../content/site";
     
     <!-- Job Profile -->
     <div>
-      <p class="text-sm text-text leading-relaxed font-medium italic border-l-2 border-primary/30 pl-4 py-1">
+      <p class="text-sm text-text leading-relaxed font-medium border-l-2 border-primary/30 pl-4 py-1">
         {siteConfig.resume.jobProfile}
       </p>
     </div>
@@ -33,7 +33,7 @@ import { siteConfig } from "../content/site";
             <ul class="space-y-2">
               {exp.details.slice(0, 2).map((d) => (
                 <li class="text-sm text-text leading-relaxed flex gap-3">
-                  <span class="text-primary mt-1 select-none" aria-hidden="true">✦</span>
+                  <span class="mt-2 w-1 h-1 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
                   <span>{d}</span>
                 </li>
               ))}
@@ -47,7 +47,7 @@ import { siteConfig } from "../content/site";
                 <ul class="space-y-2 mt-2">
                   {exp.details.slice(2).map((d) => (
                     <li class="text-sm text-text leading-relaxed flex gap-3">
-                      <span class="text-primary mt-1 select-none" aria-hidden="true">✦</span>
+                      <span class="mt-2 w-1 h-1 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
                       <span>{d}</span>
                     </li>
                   ))}
@@ -77,7 +77,7 @@ import { siteConfig } from "../content/site";
             <ul class="space-y-2">
               {edu.details.map((d) => (
                 <li class="text-sm text-text leading-relaxed flex gap-3">
-                  <span class="text-accent mt-1 select-none" aria-hidden="true">✦</span>
+                  <span class="mt-2 w-1 h-1 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
                   <span>{d}</span>
                 </li>
               ))}

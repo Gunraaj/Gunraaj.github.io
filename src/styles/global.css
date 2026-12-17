@@ -82,7 +82,7 @@
 }
 .glass-card:hover {
   border-color: rgb(var(--color-primary) / 0.3);
-  box-shadow: 0 4px 20px rgb(var(--color-primary) / 0.06);
+  
 }
 .dark .glass-card {
   background: rgb(var(--color-surface) / 0.6);
@@ -90,7 +90,7 @@
 }
 .dark .glass-card:hover {
   border-color: rgb(var(--color-primary) / 0.4);
-  box-shadow: 0 4px 24px rgb(var(--color-primary) / 0.08);
+  
 }
 
 /* ═════════════════════════════════════════

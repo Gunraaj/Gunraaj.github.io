@@ -50,8 +50,7 @@ const spotlight = siteConfig.projects.find((p) => p.enabled && p.media?.film);
             {siteConfig.about.quickFacts.map((fact) => (
               <div class="glass-card p-4 group">
                 <div class="flex items-center gap-2 mb-1.5">
-                  <span class="text-lg">{fact.icon}</span>
-                  <h3 class="text-sm font-semibold text-heading group-hover:text-primary transition-colors uppercase tracking-wide">{fact.text}</h3>
+                  <h3 class="text-sm font-semibold text-heading group-hover:text-primary transition-colors">{fact.text}</h3>
                 </div>
               </div>
             ))}
@@ -65,7 +64,7 @@ const spotlight = siteConfig.projects.find((p) => p.enabled && p.media?.film);
           <div class="flex flex-col gap-5">
             <div class="pb-5 border-b border-border/30">
               <p class="text-xl md:text-2xl font-display text-primary mb-1.5 font-medium tracking-wide">ਮਨਿ ਜੀਤੈ ਜਗੁ ਜੀਤੁ</p>
-              <p class="text-sm text-text italic mb-3">Conquer your mind, and you conquer the world</p>
+              <p class="text-sm text-text mb-3">Conquer your mind, and you conquer the world</p>
               <p class="text-xs text-muted">Sri Guru Granth Sahib Ji</p>
             </div>
           </div>
@@ -139,17 +138,17 @@ const spotlight = siteConfig.projects.find((p) => p.enabled && p.media?.film);
   <section class="py-20 section-alt">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <div>
-        <h2 class="section-title mb-4">Let's <span class="gradient-text">Connect</span></h2>
+        <h2 class="section-title mb-4">Let's Connect</h2>
         <p class="text-sm text-muted mb-8 max-w-md mx-auto">Interested in collaboration, research, or just want to chat about engineering?</p>
         <div class="flex flex-wrap justify-center gap-3">
-          <button data-copy-email={siteConfig.profile.social.email} class="group px-6 py-3 bg-primary text-background hover:bg-primary/90 font-semibold rounded-lg transition-all hover:-translate-y-0.5 shadow-lg shadow-primary/20 flex items-center gap-2">
+          <button data-copy-email={siteConfig.profile.social.email} class="group px-6 py-3 bg-primary text-background hover:bg-primary/90 font-semibold rounded-lg transition-colors flex items-center gap-2">
             <span class="copy-text">Copy Email</span>
-            <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+            <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
           </button>
-          <a href={siteConfig.profile.social.linkedin} target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-surface border border-border text-heading font-semibold rounded-lg transition-all hover:-translate-y-0.5 hover:border-primary/30">
+          <a href={siteConfig.profile.social.linkedin} target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-surface border border-border text-heading font-semibold rounded-lg transition-colors hover:border-primary/30">
             LinkedIn
           </a>
-          <a href={siteConfig.profile.social.github} target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-surface border border-border text-heading font-semibold rounded-lg transition-all hover:-translate-y-0.5 hover:border-primary/30">
+          <a href={siteConfig.profile.social.github} target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-surface border border-border text-heading font-semibold rounded-lg transition-colors hover:border-primary/30">
             GitHub
           </a>
         </div>
