@@ -188,27 +188,14 @@ const {
 
 
 
-		<!-- Professional Cursor -->
-		<div
-			id="cursor-dot"
-			transition:persist
-			class="fixed top-0 left-0 w-2 h-2 rounded-full bg-primary pointer-events-none z-[9999] opacity-0 transition-opacity duration-300 shadow-[0_0_10px_rgba(var(--color-primary)/0.6)] mix-blend-screen"
-			style="transform: translate(-50%, -50%);"
-		>
-		</div>
-		<div
-			id="cursor-aura-1"
-			transition:persist
-			class="fixed top-0 left-0 w-8 h-8 border border-primary/20 bg-primary/[0.02] rounded-full pointer-events-none z-[9998] opacity-0 transition-opacity duration-300 mix-blend-screen"
-			style="transform: translate(-50%, -50%);"
-		>
-		</div>
+		<!-- Soft glow that follows the mouse. Moved with transform only (no repaint), mouse + motion-OK users only. -->
 		<div
 			id="ambient-glow"
 			transition:persist
-			class="pointer-events-none fixed inset-0 z-0 transition-opacity duration-500 opacity-0 bg-[radial-gradient(1000px_circle_at_var(--x)_var(--y),rgba(var(--color-primary)/0.06),transparent_50%)]"
-		>
-		</div>
+			aria-hidden="true"
+			class="pointer-events-none fixed top-0 left-0 z-0 opacity-0 transition-opacity duration-500"
+			style="width:900px;height:900px;margin:-450px 0 0 -450px;background:radial-gradient(circle, rgb(var(--color-primary) / 0.07), transparent 60%);will-change:transform;"
+		></div>
 
 		<main
 			id="main-content"
@@ -260,8 +247,6 @@ const {
 				const loaderQuote = document.getElementById("loader-quote");
 				const progress = document.getElementById("loader-progress");
 				const mainContent = document.getElementById("main-content");
-				const dot = document.getElementById("cursor-dot");
-				const aura1 = document.getElementById("cursor-aura-1");
 				const ambientGlow = document.getElementById("ambient-glow");
 
 				// --- PRELOADER (only runs if element exists = home page) ---
@@ -301,66 +286,25 @@ const {
 
 
 
-				// --- CURSOR ---
-				if (!window.cursorInitialized) {
-					let mouseX = 0,
-						mouseY = 0;
-					let dots = [
-						{ x: 0, y: 0, el: dot, lag: 0.6 },
-						{ x: 0, y: 0, el: aura1, lag: 0.25 }
-					];
-					let isHovering = false;
-
-					const attach = () => {
-						document
-							.querySelectorAll(
-								'a, button, [role="button"], input, .tilt-card-parent',
-							)
-							.forEach((el) => {
-								el.addEventListener(
-									"mouseenter",
-									() => (isHovering = true),
-								);
-								el.addEventListener(
-									"mouseleave",
-									() => (isHovering = false),
-								);
-							});
+				// --- MOUSE GLOW ---
+				// Native pointer stays. The glow layer moves by transform, at most once per frame,
+				// only while the mouse moves; touch and reduced-motion users never get it.
+				if (!window.glowInitialized && ambientGlow &&
+					matchMedia("(pointer: fine)").matches &&
+					!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+					let gx = 0, gy = 0, queued = false;
+					const paint = () => {
+						queued = false;
+						ambientGlow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
 					};
-					attach();
-					document.addEventListener("astro:after-swap", attach);
-
-					window.addEventListener("mousemove", (e) => {
-						mouseX = e.clientX;
-						mouseY = e.clientY;
-						dots.forEach((d) => {
-							if (d.el) d.el.style.opacity = "1";
-						});
-						if (ambientGlow) {
-							ambientGlow.style.opacity = "1";
-							document.documentElement.style.setProperty(
-								"--x",
-								`${mouseX}px`,
-							);
-							document.documentElement.style.setProperty(
-								"--y",
-								`${mouseY}px`,
-							);
-						}
-					});
-
-					const run = () => {
-						dots.forEach((d) => {
-							if (!d.el) return;
-							d.x += (mouseX - d.x) * d.lag;
-							d.y += (mouseY - d.y) * d.lag;
-							const scale = isHovering ? 1.5 + d.lag * 5 : 1;
-							d.el.style.transform = `translate(calc(${d.x}px - 50%), calc(${d.y}px - 50%)) scale(${scale})`;
-						});
-						requestAnimationFrame(run);
-					};
-					run();
-					window.cursorInitialized = true;
+					window.addEventListener("pointermove", (e) => {
+						if (e.pointerType !== "mouse") return;
+						gx = e.clientX; gy = e.clientY;
+						if (ambientGlow.style.opacity !== "1") ambientGlow.style.opacity = "1";
+						if (!queued) { queued = true; requestAnimationFrame(paint); }
+					}, { passive: true });
+					document.addEventListener("mouseleave", () => { ambientGlow.style.opacity = "0"; });
+					window.glowInitialized = true;
 				}
 
 				// --- SCROLL REVEAL ---
@@ -442,11 +386,6 @@ const {
 </html>
 
 <style is:global>
-	@media (pointer: fine) {
-		* {
-			cursor: none !important;
-		}
-	}
 
 
 	body {

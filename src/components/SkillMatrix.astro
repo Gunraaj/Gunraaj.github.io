@@ -214,22 +214,28 @@ function getLeadershipIcon(name: string): string {
   function initTape() {
     if (tapeRunning || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     tapeRunning = true;
-    let lastY = window.scrollY, dir = 1, rate = 1;
+    let lastY = window.scrollY, dir = 1, rate = 1, applied = 1, running = false;
+    // Runs only while scrolling or easing back; idles otherwise so the page does no per-frame work.
     const loop = () => {
-      const tracks = document.querySelectorAll<HTMLElement>('[data-ticker]:not(.dragging) .ticker-track');
       const v = window.scrollY - lastY;
       lastY = window.scrollY;
       if (Math.abs(v) > 0.5) dir = Math.sign(v);
       const target = dir * (1 + Math.min(Math.abs(v) * 0.35, 9));
       rate += (target - rate) * 0.08;
-      tracks.forEach((t) => {
-        if (t.matches(':hover')) return;
-        const a = t.getAnimations()[0];
-        if (a) a.playbackRate = rate;
-      });
+      if (Math.abs(rate - applied) > 0.02) {
+        applied = rate;
+        document.querySelectorAll<HTMLElement>('[data-ticker]:not(.dragging) .ticker-track').forEach((t) => {
+          if (t.matches(':hover')) return;
+          const a = t.getAnimations()[0];
+          if (a) a.playbackRate = rate;
+        });
+      }
+      if (Math.abs(v) < 0.5 && Math.abs(target - rate) < 0.02) { running = false; return; }
       requestAnimationFrame(loop);
     };
-    requestAnimationFrame(loop);
+    window.addEventListener('scroll', () => {
+      if (!running) { running = true; requestAnimationFrame(loop); }
+    }, { passive: true });
   }
 
   function initTickerToggle() {
