@@ -295,7 +295,7 @@ export const siteConfig: SiteConfig = {
                 name: "MATLAB / Simulink",
                 proficiency: 85,
                 details: "Motor Control Modeling, Power Electronics Simulation, ANN Training, Closed-Loop Design",
-                artefact: "Designed and validated a hybrid ANN+PI controller for PM-BLDC motor speed regulation, achieving 35% RMS error reduction over static tuning."
+                artefact: "Built and simulated an ANN controller (3-8-1, about 25,000 samples) for PM-BLDC speed control against a PI baseline: 20 ms rise, 0% overshoot on the tested transient, limited by saturation at 1200-1500 RPM."
             },
             {
                 name: "TypeScript / React",
@@ -433,15 +433,15 @@ def execute_step(step, serial_port, can_monitor):
         },
         {
             id: "vibration-analysis-system",
-            title: "Vibration Analysis System (Computer Vision Based)",
+            title: "Vision-Based Vibration Analysis",
             domainTags: ["Signal Processing", "Mechanical Diagnostics", "Computer Vision"],
             tools: ["Python", "OpenCV", "NumPy", "SciPy", "FFT", "Butterworth Filters"],
             shortDescription: "Non-contact vibration analysis using video input to extract meaningful frequency-domain and statistical features.",
             highlights: [
-                "Tracked region-of-interest motion in ordinary video → vibration measured with no contact sensors",
+                "Tracked motion in ordinary video with Lucas-Kanade optical flow → vibration measured with no contact sensors",
                 "Extracted displacement signals over time → raw pixels turned into a measurable waveform",
                 "Ran FFT on the extracted signal → dominant frequencies and harmonics identified",
-                "Identified the harmonic content of each spectrum",
+                "Measured the dominant frequency within 0.41-4.38% of the commanded value across six test clips",
                 "Computed RMS, skewness and kurtosis → statistical features ready for machine diagnostics"
             ],
             links: [],
@@ -511,8 +511,8 @@ def execute_step(step, serial_port, can_monitor):
             shortDescription: "Hybrid ANN + PI controller for closed-loop speed control of PM-BLDC motor.",
             highlights: [
                 "Closed the motor speed loop in MATLAB/Simulink",
-                "Designed a hybrid ANN + PI controller → 35% lower RMS speed error than static PI tuning",
-                "Let the ANN adapt PI gains online → faster transients and tighter steady-state tracking"
+                "Trained a 3-8-1 ANN on about 25,000 samples and compared it with the PI controller → 20 ms rise time, 0% overshoot on the tested transient (in simulation)",
+                "Mapped the limit: saturation caps the response at 1200-1500 RPM, so the figures hold only inside that range"
             ],
             links: [],
             featured: true,
@@ -526,14 +526,13 @@ def execute_step(step, serial_port, can_monitor):
                 ],
                 methodology: [
                     "Data Collection: Ran extensive Simulink simulations with the baseline PI controller to generate training data.",
-                    "ANN Architecture: Designed a multi-layer feedforward network to predict optimal PI gains based on error and error-derivative vectors.",
+                    "ANN Architecture: Designed a 3-8-1 feedforward network trained on about 25,000 samples from the PI baseline.",
                     "Integration: Embedded the trained ANN back into the primary control loop to adjust parameters in real-time."
                 ],
                 results: [
-                    "Reduced RMS speed error by over 35% compared to static tuning.",
-                    "Effectively eliminated peak overshoot during start-up transients.",
-                    "Decreased settling time under heavy load steps by a factor of 2.",
-                    "Demonstrated high robustness across simulated stator resistance and inertia variations."
+                    "In simulation: 20 ms rise time and 0% overshoot on the tested speed transient.",
+                    "Saturation limits the response at 1200-1500 RPM; results outside that range were not claimed.",
+                    "Compared directly against the PI controller on the same model."
                 ],
                 visuals: [
                     "Hybrid Control Architecture Diagram",
@@ -622,7 +621,7 @@ def execute_step(step, serial_port, can_monitor):
             ],
             links: [],
             featured: true,
-            enabled: true,
+            enabled: false, // kept out of applications on purpose (see CV notes),
             details: {
                 problem: "Most academic power electronics projects stop at simulation. True power converter design requires navigating non-ideal parasitics, thermal management, gate-drive layout, and embedded digital control in actual hardware.",
                 objectives: [

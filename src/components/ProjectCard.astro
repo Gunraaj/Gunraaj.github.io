@@ -54,15 +54,15 @@ const bgIcon = bgIcons[project.id as keyof typeof bgIcons] || defaultIcon;
       ))}
     </div>
     
-    <p class="text-sm text-text/80 leading-relaxed mb-8 flex-grow">
+    <p class="text-sm text-text leading-relaxed mb-8 flex-grow">
       {project.shortDescription}
     </p>
     
     {project.highlights.length > 0 && (
       <ul class="space-y-2 mb-8 border-l border-primary/20 pl-3">
         {project.highlights.slice(0, 3).map((highlight) => (
-          <li class="text-xs text-text/70 leading-relaxed flex items-start gap-2">
-            <span class="text-primary/40 select-none">✦</span>
+          <li class="text-xs text-text leading-relaxed flex items-start gap-2">
+            <span class="text-primary select-none">✦</span>
             <span>{highlight}</span>
           </li>
         ))}

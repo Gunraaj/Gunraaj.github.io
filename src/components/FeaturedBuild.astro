@@ -30,7 +30,7 @@ const features = [
         Featured build · Live
       </span>
       <h3 class="text-4xl md:text-5xl font-display font-bold text-heading tracking-tight">KAIRO</h3>
-      <p class="text-lg text-text/80 mt-2 max-w-xl">A calm focus and study workspace. One project, one task, one moment at a time.</p>
+      <p class="text-lg text-text mt-2 max-w-xl">A calm focus and study workspace. One project, one task, one moment at a time.</p>
       <div class="flex flex-wrap gap-2 mt-4">
         {project.tools.map((t) => (
           <span class="px-2 py-1 text-[10px] font-mono text-muted uppercase tracking-widest border border-border/40 bg-surface/50 rounded">{t}</span>
@@ -39,7 +39,7 @@ const features = [
     </div>
     <div class="flex flex-wrap gap-3">
       {project.liveUrl && (
-        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="group px-6 py-3 bg-primary text-white hover:bg-primary/90 font-semibold rounded-lg transition-all hover:-translate-y-0.5 shadow-lg shadow-primary/20 inline-flex items-center gap-2">
+        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="group px-6 py-3 bg-primary text-background hover:bg-primary/90 font-semibold rounded-lg transition-all hover:-translate-y-0.5 shadow-lg shadow-primary/20 inline-flex items-center gap-2">
           Open KAIRO
           <svg class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H8M17 7v9"></path></svg>
         </a>
@@ -74,7 +74,7 @@ const features = [
         {features.map((f) => (
           <li class="flex gap-3">
             <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
-            <span class="text-sm"><span class="text-heading font-semibold">{f.t}.</span> <span class="text-text/70">{f.d}</span></span>
+            <span class="text-sm"><span class="text-heading font-semibold">{f.t}.</span> <span class="text-text">{f.d}</span></span>
           </li>
         ))}
       </ul>
@@ -97,7 +97,7 @@ const features = [
       <div class="glass-card p-6 sm:col-span-2 flex flex-col justify-between">
         <div>
           <p class="text-xs font-mono uppercase tracking-[0.2em] text-primary mb-3">Why I built it</p>
-          <p class="text-text/80 leading-relaxed">{project.details.problem}</p>
+          <p class="text-text leading-relaxed">{project.details.problem}</p>
           <ol class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-3">
             {[
               ["Pick one task", "From the folder tree, or let your AI chat plan it."],

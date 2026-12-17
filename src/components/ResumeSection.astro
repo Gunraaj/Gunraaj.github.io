@@ -8,7 +8,7 @@ import { siteConfig } from "../content/site";
     
     <!-- Job Profile -->
     <div>
-      <p class="text-sm text-text/80 leading-relaxed font-medium italic border-l-2 border-primary/30 pl-4 py-1">
+      <p class="text-sm text-text leading-relaxed font-medium italic border-l-2 border-primary/30 pl-4 py-1">
         {siteConfig.resume.jobProfile}
       </p>
     </div>
@@ -26,14 +26,14 @@ import { siteConfig } from "../content/site";
               <span class="text-xs font-mono text-muted">{exp.period}</span>
             </div>
             <div class="mb-4">
-              <span class="text-sm font-medium text-text/90">{exp.organization}</span>
+              <span class="text-sm font-medium text-text">{exp.organization}</span>
               <span class="mx-2 text-muted">—</span>
               <span class="text-xs text-muted">{exp.type}</span>
             </div>
             <ul class="space-y-2">
               {exp.details.map((d) => (
-                <li class="text-xs text-text/70 leading-relaxed flex gap-3">
-                  <span class="text-primary/40 mt-1 select-none">✦</span>
+                <li class="text-xs text-text leading-relaxed flex gap-3">
+                  <span class="text-primary mt-1 select-none">✦</span>
                   <span>{d}</span>
                 </li>
               ))}
@@ -56,11 +56,11 @@ import { siteConfig } from "../content/site";
               <span class="text-xs font-mono text-muted">{edu.period}</span>
             </div>
             <div class="mb-4">
-              <span class="text-sm font-medium text-text/90">{edu.institution}</span>
+              <span class="text-sm font-medium text-text">{edu.institution}</span>
             </div>
             <ul class="space-y-2">
               {edu.details.map((d) => (
-                <li class="text-xs text-text/70 leading-relaxed flex gap-3">
+                <li class="text-xs text-text leading-relaxed flex gap-3">
                   <span class="text-accent/40 mt-1 select-none">✦</span>
                   <span>{d}</span>
                 </li>

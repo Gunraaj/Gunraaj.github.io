@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import { siteConfig } from "../../content/site";
 
 export function getStaticPaths() {
-    return siteConfig.projects.map((project) => ({
+    return siteConfig.projects.filter((p) => p.enabled).map((project) => ({
         params: { id: project.id },
         props: { project },
     }));
@@ -76,7 +76,7 @@ const { project } = Astro.props;
                 </div>
 
                 <h1
-                    class="text-5xl md:text-6xl lg:text-7xl font-display font-black text-white leading-[1.1] tracking-tight drop-shadow-2xl"
+                    class="text-5xl md:text-6xl lg:text-7xl font-display font-black text-heading leading-[1.1] tracking-tight drop-shadow-2xl"
                 >
                     {project.title}
                 </h1>
@@ -91,7 +91,7 @@ const { project } = Astro.props;
                 <div class="pt-6 flex flex-wrap gap-3">
                     {
                         project.tools.map((tool) => (
-                            <span class="px-4 py-2 text-sm font-semibold bg-surface/60 text-heading text-white rounded-lg border border-white/10 shadow-lg backdrop-blur-xl hover:bg-surface transition-colors cursor-default">
+                            <span class="px-4 py-2 text-sm font-semibold bg-surface/60 text-heading rounded-lg border border-border shadow-lg backdrop-blur-xl hover:bg-surface transition-colors cursor-default">
                                 {tool}
                             </span>
                         ))
@@ -101,7 +101,7 @@ const { project } = Astro.props;
 
             <!-- TL;DR Executive Summary Block -->
             <div
-                class="bg-surface/30 backdrop-blur-3xl rounded-[2.5rem] p-8 md:p-12 mb-20 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.1)] relative overflow-hidden group"
+                class="bg-surface/30 backdrop-blur-3xl rounded-[2.5rem] p-8 md:p-12 mb-20 border border-border shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.1)] relative overflow-hidden group"
             >
                 <div
                     class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/5 pointer-events-none group-hover:opacity-100 transition-opacity duration-700"
@@ -115,7 +115,7 @@ const { project } = Astro.props;
                     Executive Summary
                 </h2>
                 <p
-                    class="text-xl text-heading leading-relaxed mb-6 font-medium text-white/90"
+                    class="text-xl text-heading leading-relaxed mb-6 font-medium text-heading"
                 >
                     {project.details.problem}
                 </p>
@@ -123,7 +123,7 @@ const { project } = Astro.props;
                 <!-- Core Outcomes -->
                 <div
                     class:list={[
-                        "grid grid-cols-1 gap-8 mt-10 pt-10 border-t border-white/10",
+                        "grid grid-cols-1 gap-8 mt-10 pt-10 border-t border-border",
                         project.links.length > 0
                             ? "md:grid-cols-2"
                             : "md:grid-cols-1",
@@ -131,7 +131,7 @@ const { project } = Astro.props;
                 >
                     {
                         project.links.length > 0 && (
-                            <div class="bg-black/20 rounded-2xl p-6 border border-white/5">
+                            <div class="bg-surface/60 rounded-2xl p-6 border border-border/60">
                                 <h3 class="text-sm tracking-wider uppercase font-bold text-muted mb-4 flex items-center">
                                     <svg
                                         class="w-5 h-5 mr-3 text-primary"
@@ -154,7 +154,7 @@ const { project } = Astro.props;
                                             href={link.url}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            class="text-white hover:text-primary transition-all inline-flex items-center group font-medium text-lg bg-white/5 hover:bg-white/10 p-3 rounded-lg"
+                                            class="text-heading hover:text-primary transition-all inline-flex items-center group font-medium text-lg bg-heading/5 hover:bg-heading/10 p-3 rounded-lg"
                                         >
                                             {link.label}
                                             <svg
@@ -178,7 +178,7 @@ const { project } = Astro.props;
                     }
 
                     <div
-                        class="bg-black/20 rounded-2xl p-6 border border-white/5"
+                        class="bg-surface/60 rounded-2xl p-6 border border-border/60"
                     >
                         <h3
                             class="text-sm tracking-wider uppercase font-bold text-muted mb-4 flex items-center"
@@ -204,7 +204,7 @@ const { project } = Astro.props;
                                         <span class="text-accent mr-3 mt-1 text-lg leading-none">
                                             •
                                         </span>
-                                        <span class="text-white/80 leading-snug">
+                                        <span class="text-text leading-snug">
                                             {h}
                                         </span>
                                     </li>
@@ -218,26 +218,26 @@ const { project } = Astro.props;
             {
                 project.media?.film && (
                     <section class="mb-20" aria-label="Project videos">
-                        <div class="rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-black">
+                        <div class="rounded-3xl overflow-hidden border border-border shadow-2xl bg-black">
                             <video
                                 class="w-full aspect-video object-cover"
                                 src={project.media.film.src}
                                 poster={project.media.film.poster}
                                 controls
                                 playsinline
-                                preload="metadata"
+                                preload="none"
                                 aria-label={project.media.film.title}
                             />
                         </div>
                         {project.media.clips && project.media.clips.length > 0 && (
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-6 max-w-3xl mx-auto">
                                 {project.media.clips.map((c) => (
-                                    <figure class="bg-surface/40 border border-white/5 rounded-2xl p-3">
-                                        <div class="mx-auto w-full max-w-[300px] rounded-[1.6rem] overflow-hidden border-4 border-white/10 bg-black aspect-[9/16]">
+                                    <figure class="bg-surface/40 border border-border/60 rounded-2xl p-3">
+                                        <div class="mx-auto w-full max-w-[300px] rounded-[1.6rem] overflow-hidden border-4 border-border bg-black aspect-[9/16]">
                                             <video class="w-full h-full object-cover" src={c.src} poster={c.poster} controls playsinline preload="none" aria-label={c.title} />
                                         </div>
                                         <figcaption class="px-1 pt-3">
-                                            <p class="text-sm font-semibold text-white">{c.title}</p>
+                                            <p class="text-sm font-semibold text-heading">{c.title}</p>
                                             <p class="text-xs text-muted mt-0.5">{c.caption}</p>
                                         </figcaption>
                                     </figure>
@@ -256,18 +256,18 @@ const { project } = Astro.props;
                         {
                             project.details.objectives.length > 0 && (
                                 <div class="scroll-reveal group">
-                                    <h2 class="text-3xl font-display font-bold text-white mt-0 mb-8 flex items-center">
+                                    <h2 class="text-3xl font-display font-bold text-heading mt-0 mb-8 flex items-center">
                                         <span class="w-10 h-1 bg-primary mr-6 inline-block rounded-full group-hover:w-16 transition-all duration-300" />
                                         Engineering Objectives
                                     </h2>
                                     <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose">
                                         {project.details.objectives.map(
                                             (obj, i) => (
-                                                <li class="bg-surface/40 backdrop-blur border border-white/5 p-5 rounded-xl flex items-start shadow-md hover:-translate-y-1 transition-transform">
-                                                    <span class="text-primary font-black font-mono text-xl mr-4 opacity-50">
+                                                <li class="bg-surface/40 backdrop-blur border border-border/60 p-5 rounded-xl flex items-start shadow-md hover:-translate-y-1 transition-transform">
+                                                    <span class="text-primary font-black font-mono text-xl mr-4">
                                                         0{i + 1}
                                                     </span>
-                                                    <span class="text-white/80">
+                                                    <span class="text-text">
                                                         {obj}
                                                     </span>
                                                 </li>
@@ -281,7 +281,7 @@ const { project } = Astro.props;
                         {/* Media Gallery / Feature Section if images exist */}
                         {
                             project.gallery && project.gallery.length > 0 && (
-                                <div class="scroll-reveal w-full overflow-hidden rounded-3xl not-prose my-16 shadow-2xl border border-white/10 group gallery-container">
+                                <div class="scroll-reveal w-full overflow-hidden rounded-3xl not-prose my-16 shadow-2xl border border-border group gallery-container">
                                     {project.gallery.length === 1 ? (
                                         <img
                                             src={project.gallery[0]}
@@ -291,7 +291,7 @@ const { project } = Astro.props;
                                             onerror="this.closest('.gallery-container').style.display='none'"
                                         />
                                     ) : (
-                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 bg-white/5 p-2">
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 bg-heading/5 p-2">
                                             {project.gallery.map((img) => (
                                                 <div class="overflow-hidden rounded-xl relative group/img cursor-crosshair">
                                                     <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 z-10 pointer-events-none" />
@@ -312,11 +312,11 @@ const { project } = Astro.props;
                         {
                             project.details.methodology.length > 0 && (
                                 <div class="scroll-reveal group">
-                                    <h2 class="text-3xl font-display font-bold text-white mt-0 mb-8 flex items-center">
+                                    <h2 class="text-3xl font-display font-bold text-heading mt-0 mb-8 flex items-center">
                                         <span class="w-10 h-1 bg-accent mr-6 inline-block rounded-full group-hover:w-16 transition-all duration-300" />
                                         System Architecture
                                     </h2>
-                                    <div class="space-y-6 text-lg leading-relaxed text-white/70 bg-gradient-to-r from-surface/50 to-transparent p-8 rounded-2xl border-l-2 border-accent/50">
+                                    <div class="space-y-6 text-lg leading-relaxed text-text bg-gradient-to-r from-surface/50 to-transparent p-8 rounded-2xl border-l-2 border-accent/50">
                                         {project.details.methodology.map(
                                             (method) => (
                                                 <p class="m-0 pl-2">{method}</p>
@@ -330,7 +330,7 @@ const { project } = Astro.props;
                         {
                             project.details.codeSnippet && (
                                 <div class="scroll-reveal group my-16">
-                                    <h2 class="text-3xl font-display font-bold text-white mt-0 mb-8 flex items-center">
+                                    <h2 class="text-3xl font-display font-bold text-heading mt-0 mb-8 flex items-center">
                                         <span class="w-10 h-1 bg-primary mr-6 inline-block rounded-full group-hover:w-16 transition-all duration-300" />
                                         Core Implementation
                                     </h2>
@@ -371,7 +371,7 @@ const { project } = Astro.props;
                         {
                             project.details.results.length > 0 && (
                                 <div class="scroll-reveal group">
-                                    <h2 class="text-3xl font-display font-bold text-white mt-0 mb-8 flex items-center">
+                                    <h2 class="text-3xl font-display font-bold text-heading mt-0 mb-8 flex items-center">
                                         <span class="w-10 h-1 bg-gradient-to-r from-primary to-accent mr-6 inline-block rounded-full group-hover:w-16 transition-all duration-300" />
                                         Quantitative Results
                                     </h2>
@@ -379,10 +379,10 @@ const { project } = Astro.props;
                                         {project.details.results.map(
                                             (result, idx) => (
                                                 <div class="bg-surface/60 backdrop-blur-xl border border-border/50 p-8 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.2)] relative overflow-hidden group/card hover:border-primary/50 transition-colors duration-300">
-                                                    <div class="absolute -right-4 -top-8 text-8xl font-display font-black text-white/5 select-none group-hover/card:text-primary/10 transition-colors duration-300">
+                                                    <div class="absolute -right-4 -top-8 text-8xl font-display font-black text-heading/5 select-none group-hover/card:text-primary/10 transition-colors duration-300">
                                                         {idx + 1}
                                                     </div>
-                                                    <span class="relative z-10 text-white font-medium text-lg leading-snug block">
+                                                    <span class="relative z-10 text-heading font-medium text-lg leading-snug block">
                                                         {result}
                                                     </span>
                                                 </div>
@@ -398,20 +398,20 @@ const { project } = Astro.props;
 
             <!-- Let's Connect Footer -->
             <div
-                class="mt-32 pt-20 border-t border-white/5 text-center scroll-reveal relative"
+                class="mt-32 pt-20 border-t border-border/60 text-center scroll-reveal relative"
             >
                 <div
                     class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent"
                 >
                 </div>
                 <h3
-                    class="text-3xl text-white font-display font-bold mb-8 drop-shadow-md"
+                    class="text-3xl text-heading font-display font-bold mb-8 drop-shadow-md"
                 >
                     Interested in discussing the architecture?
                 </h3>
                 <button
                     data-copy-email={siteConfig.profile.social.email}
-                    class="inline-flex items-center justify-center px-10 py-5 bg-white text-black font-black text-lg tracking-wide uppercase rounded-2xl hover:bg-primary hover:text-white transition-all duration-300 hover:-translate-y-2 shadow-[0_10px_40px_rgba(255,255,255,0.15)] hover:shadow-[0_15px_50px_rgba(var(--color-primary),0.4)]"
+                    class="inline-flex items-center justify-center px-10 py-5 bg-heading text-background font-black text-lg tracking-wide uppercase rounded-2xl hover:bg-primary hover:text-background transition-all duration-300 hover:-translate-y-2 shadow-lg hover:shadow-[0_15px_50px_rgba(var(--color-primary),0.4)]"
                 >
                     <span class="copy-text">Copy Email</span>
                     <svg

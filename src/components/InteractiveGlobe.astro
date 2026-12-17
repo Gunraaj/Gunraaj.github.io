@@ -30,7 +30,7 @@ const devIconMap: Record<string, string> = {
       {allTools.map((tool, i) => {
         const iconClass = devIconMap[tool] ? `devicon-${devIconMap[tool]}` : null;
         return (
-          <div class="tag-item absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-sm md:text-base font-mono font-semibold whitespace-nowrap cursor-pointer transition-colors duration-300 hover:text-primary hover:scale-125 hover:z-50 select-none px-3 py-1.5 rounded-full bg-surface/80 backdrop-blur-md border border-border/50 text-text/90 shadow-lg flex items-center gap-2" data-index={i}>
+          <div class="tag-item absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-sm md:text-base font-mono font-semibold whitespace-nowrap cursor-pointer transition-colors duration-300 hover:text-primary hover:scale-125 hover:z-50 select-none px-3 py-1.5 rounded-full bg-surface/80 backdrop-blur-md border border-border/50 text-text shadow-lg flex items-center gap-2" data-index={i}>
             {iconClass && <i class={`${iconClass} text-xl w-5 h-5 flex items-center justify-center`}></i>}
             {!iconClass && <span class="text-primary opacity-60">#</span>}
             {tool}
