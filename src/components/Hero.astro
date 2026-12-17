@@ -11,12 +11,11 @@ const projectCount = siteConfig.projects.filter((p) => p.enabled).length;
   <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/8 rounded-full filter blur-[120px] -translate-y-1/4 translate-x-1/4"></div>
   <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-accent/6 rounded-full filter blur-[100px] translate-y-1/4 -translate-x-1/4"></div>
   
-  <!-- Subtle dot pattern -->
-  <div class="absolute inset-0 opacity-[0.03]">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,currentColor_1px,transparent_0)] bg-[size:32px_32px] text-heading"></div>
-  </div>
+  <!-- Oscilloscope screen behind the hero, matching the ANN plot -->
+  <div class="scope-grid" aria-hidden="true"></div>
+  <div class="scope-sweep" aria-hidden="true"></div>
 
-  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 z-10 w-full pt-32 pb-28 sm:pt-28">
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10 w-full pt-32 pb-28 sm:pt-28">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
       
       <!-- Left Column: Text — takes 7 cols for asymmetry -->
@@ -142,7 +141,7 @@ const projectCount = siteConfig.projects.filter((p) => p.enabled).length;
 
   <!-- Scroll indicator -->
   <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce-slow">
-    <span class="text-[10px] font-mono text-muted uppercase tracking-widest">Scroll</span>
+    <span class="text-xs font-mono text-muted uppercase tracking-widest">Scroll</span>
     <svg class="w-4 h-4 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7"></path></svg>
   </div>
 </section>

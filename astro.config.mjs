@@ -1,9 +1,10 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://gunraaj.github.io',
   output: 'static',
-  integrations: [tailwind()]
+  integrations: [tailwind(), sitemap()]
 });

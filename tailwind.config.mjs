@@ -18,7 +18,7 @@ export default {
             },
             fontFamily: {
                 sans: ['Inter', 'sans-serif'],
-                heading: ['Space Grotesk', 'sans-serif'],
+                heading: ['Inter', 'system-ui', 'sans-serif'],
                 display: ['Instrument Serif', 'serif'],
                 mono: ['JetBrains Mono', 'monospace'],
             },

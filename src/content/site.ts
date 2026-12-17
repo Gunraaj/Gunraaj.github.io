@@ -126,7 +126,7 @@ export const siteConfig: SiteConfig = {
         jobProfile: "Engineering student specializing in Artificial Intelligence, Machine Learning, and embedded systems. Experience spans from EV powertrain simulation to full-stack AI productivity tools. Seeking roles where computational intelligence (AI/ML) can be applied to solve complex hardware, software, and systems engineering problems.",
         specialization: [
             "AI & Machine Learning - Neural-network-augmented control, computer vision for diagnostics, integrating LLMs into software platforms",
-            "Embedded Systems & Software - ESP32 test automation, Python/Qt tooling, robust state machines",
+            "Embedded Systems & Software - ESP32 test automation, Python/Qt tooling and state-machine test sequencing",
             "EV Systems Engineering - Powertrain simulation, energy accounting, regenerative braking modeling in MATLAB/Simulink",
             "Control Systems & Automation - PID/PI loops, dynamic system modeling, and data-driven optimization"
         ],
@@ -200,7 +200,7 @@ export const siteConfig: SiteConfig = {
         awards: [],
         volunteerExperience: [
             { role: "Technical Mentor", org: "Anirveda PDEU", description: "Mentored junior students in graphic design and video editing workflows, helping first-years build technical skills outside the classroom." },
-            { role: "Event Organizing Volunteer", org: "PDEU Technical Fests", description: "Coordinated logistics and visual assets for university-level technical festivals, ensuring seamless execution of multi-day events." }
+            { role: "Event Organizing Volunteer", org: "PDEU Technical Fests", description: "Coordinated logistics and visual assets for university-level technical festivals." }
         ],
         coCurricular: [
             { activity: "BREACH Hackathon Co-organizer", description: "Spearheaded the flagship hackathon of Anirveda, managing cross-functional teams from ideation to execution." },
@@ -474,7 +474,7 @@ def execute_step(step, serial_port, can_monitor):
                     "A 'before vs after filtering' comparison plot"
                 ],
                 challenges: [
-                    "Camera shake introduced noise that contaminated low-frequency components, requiring robust global motion compensation.",
+                    "Camera shake introduced noise that contaminated low-frequency components, requiring global motion compensation.",
                     "Sub-pixel accuracy demanded interpolation techniques beyond basic template matching."
                 ],
                 interdisciplinaryAnalysis: "This project bridges mechanical engineering (vibration theory), signal processing (FFT, filtering), computer vision (OpenCV tracking), and statistics (feature extraction). It demonstrates how software can replace expensive physical sensors for predictive maintenance applications.",

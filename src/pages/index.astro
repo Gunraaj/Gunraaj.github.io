@@ -10,46 +10,28 @@ import { siteConfig } from "../content/site";
 const spotlight = siteConfig.projects.find((p) => p.enabled && p.media?.film);
 ---
 
-<Layout title="Portfolio" showPreloader={true}>
+<Layout title="Electrical Engineer: EV, Controls & Applied AI" showPreloader={true}>
   <!-- ═══ HERO ═══ -->
   <Hero />
 
   <!-- Submission Bar -->
   <div class="border-y border-border/40 py-2.5 bg-surface/20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-xs font-mono text-muted">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-xs font-mono text-muted">
       <span>{siteConfig.profile.program}</span>
       <span class="w-1 h-1 rounded-full bg-primary/30 hidden sm:block"></span>
       <span>{siteConfig.profile.institution}</span>
     </div>
   </div>
 
-  <!-- ═══ TABLE OF CONTENTS — Compact strip ═══ -->
-  <section id="toc" class="py-10 border-b border-border/30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center justify-center gap-2">
-        {[
-          { num: "01", label: "About", href: "#about" },
-          { num: "02", label: "Resume", href: "#resume" },
-          { num: "03", label: "Projects", href: "#projects" },
-          { num: "04", label: "Skills", href: "#skills" },
-        ].map((item) => (
-          <a href={item.href} class="group px-3 py-1.5 rounded-full text-xs font-medium text-muted hover:text-primary hover:bg-primary/5 transition-all">
-            <span class="text-primary group-hover:text-primary font-mono mr-1">{item.num}</span>{item.label}
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+  
 
   <!-- ═══════════════════════════════════════════════════════ -->
   <!-- ABOUT — Asymmetric layout with big quote block    -->
   <!-- ═══════════════════════════════════════════════════════ -->
   <section id="about" class="py-20 relative overflow-hidden">
-    <span aria-hidden="true" class="big-number">01</span>
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="scroll-reveal mb-10">
-        <span class="section-label">Introduction</span>
-        <h2 class="section-title">Identity & Philosophy</h2>
+        <h2 class="section-title">About</h2>
       </div>
 
       <!-- Journey — first paragraph large, rest normal -->
@@ -64,7 +46,7 @@ const spotlight = siteConfig.projects.find((p) => p.enabled && p.media?.film);
             ))}
           </div>
           <!-- Core Values — takes 2 cols, offset -->
-          <div class="lg:col-span-2 space-y-3 stagger-fade">
+          <div class="lg:col-span-2 space-y-3">
             {siteConfig.about.quickFacts.map((fact) => (
               <div class="glass-card p-4 group">
                 <div class="flex items-center gap-2 mb-1.5">
@@ -78,13 +60,13 @@ const spotlight = siteConfig.projects.find((p) => p.enabled && p.media?.film);
       </div>
 
       <!-- Academic Philosophy — Quote block -->
-      <div class="scroll-reveal">
+      <div>
         <div class="quote-block">
           <div class="flex flex-col gap-5">
             <div class="pb-5 border-b border-border/30">
               <p class="text-xl md:text-2xl font-display text-primary mb-1.5 font-medium tracking-wide">ਮਨਿ ਜੀਤੈ ਜਗੁ ਜੀਤੁ</p>
               <p class="text-sm text-text italic mb-3">Conquer your mind, and you conquer the world</p>
-              <p class="text-[10px] text-muted font-mono uppercase tracking-widest">— Sri Guru Granth Sahib Ji</p>
+              <p class="text-xs text-muted">Sri Guru Granth Sahib Ji</p>
             </div>
           </div>
         </div>
@@ -98,14 +80,12 @@ const spotlight = siteConfig.projects.find((p) => p.enabled && p.media?.film);
   <!-- RESUME — Full width bento treatment                    -->
   <!-- ═══════════════════════════════════════════════════════ -->
   <section id="resume" class="py-20 section-alt relative overflow-hidden">
-    <span aria-hidden="true" class="big-number" style="left: auto; right: -1rem;">02</span>
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="scroll-reveal mb-12">
-        <span class="section-label">Resume</span>
-        <h2 class="section-title">Curriculum Vitae</h2>
+        <h2 class="section-title">Resume</h2>
         <p class="section-subtitle">Academic background, work experience, certifications, and engagement.</p>
       </div>
-      <div class="scroll-reveal">
+      <div>
         <ResumeSection />
       </div>
     </div>
@@ -117,19 +97,17 @@ const spotlight = siteConfig.projects.find((p) => p.enabled && p.media?.film);
   <!-- PROJECTS — Feature first project large, rest grid      -->
   <!-- ═══════════════════════════════════════════════════════ -->
   <section id="projects" class="py-20 relative overflow-hidden">
-    <span aria-hidden="true" class="big-number">03</span>
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="scroll-reveal flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
         <div>
-          <span class="section-label">Projects</span>
-          <h2 class="section-title">Research & Projects</h2>
+          <h2 class="section-title">Projects</h2>
         </div>
         <p class="text-sm text-muted max-w-sm">Interdisciplinary case studies with methodology, results, and working code.</p>
       </div>
       {spotlight && <FeaturedBuild project={spotlight} />}
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {siteConfig.projects.filter(p => p.enabled && p !== spotlight).map((project) => (
-          <div class="scroll-reveal">
+          <div>
             <ProjectCard project={project} />
           </div>
         ))}
@@ -143,15 +121,13 @@ const spotlight = siteConfig.projects.find((p) => p.enabled && p.media?.film);
   <!-- SKILLS — Bento grid with mixed card sizes               -->
   <!-- ═══════════════════════════════════════════════════════ -->
   <section id="skills" class="py-20 section-alt relative overflow-hidden">
-    <span aria-hidden="true" class="big-number" style="left: auto; right: -1rem;">04</span>
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="scroll-reveal mb-12">
-        <span class="section-label">Skills</span>
-        <h2 class="section-title">Skill Development</h2>
-        <p class="section-subtitle">Technical proficiencies, soft skills, and creative abilities — each with evidence.</p>
+        <h2 class="section-title">Skills</h2>
+        <p class="section-subtitle">Engineering, design and leadership skills, each with where I have used it.</p>
       </div>
 
-      <div class="scroll-reveal">
+      <div>
         <SkillMatrix />
       </div>
     </div>
@@ -162,7 +138,7 @@ const spotlight = siteConfig.projects.find((p) => p.enabled && p.media?.film);
   <!-- ═══ CTA ═══ -->
   <section class="py-20 section-alt">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <div class="scroll-reveal">
+      <div>
         <h2 class="section-title mb-4">Let's <span class="gradient-text">Connect</span></h2>
         <p class="text-sm text-muted mb-8 max-w-md mx-auto">Interested in collaboration, research, or just want to chat about engineering?</p>
         <div class="flex flex-wrap justify-center gap-3">

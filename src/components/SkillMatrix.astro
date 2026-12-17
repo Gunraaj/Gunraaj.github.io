@@ -5,7 +5,7 @@ const technicalSkills = siteConfig.advancedSkills.technical;
 const softSkills = siteConfig.advancedSkills.soft;
 const creativeSkills = siteConfig.advancedSkills.creative;
 
-// Duplicate arrays for seamless infinite loop
+// Duplicated so the loop has no visible seam
 const doubleTechnical = [...technicalSkills, ...technicalSkills];
 const doubleCreative = [...creativeSkills, ...creativeSkills];
 const doubleLeadership = [...softSkills, ...softSkills];
@@ -61,6 +61,7 @@ function getLeadershipIcon(name: string): string {
   .ticker-wrapper:active {
     cursor: grabbing;
   }
+  .tickers-paused .ticker-track { animation-play-state: paused !important; }
   .ticker-wrapper.dragging .ticker-track {
     animation-play-state: paused !important;
   }
@@ -89,18 +90,23 @@ function getLeadershipIcon(name: string): string {
   }
 </style>
 
+<div class="flex justify-end">
+  <button type="button" data-ticker-toggle aria-pressed="false" class="inline-flex items-center gap-2 px-3 py-2 rounded-full text-xs text-muted border border-border/60 hover:text-heading hover:border-primary/40 transition-colors">
+    <span data-ticker-label>Pause skills</span>
+  </button>
+</div>
 <div class="flex flex-col gap-4 py-8">
   
   <!-- Technical Band -->
   <div class="ticker-wrapper" data-ticker>
     <div class="ticker-track">
-      {doubleTechnical.map((skill) => (
-        <div class="flex items-center gap-3 px-5 py-2.5 rounded-full border border-border/40 bg-surface/60 hover:bg-surface hover:border-primary/50 transition-colors group cursor-default whitespace-nowrap shadow-sm hover:shadow-[0_0_20px_rgb(var(--color-primary)/0.15)]">
+      {doubleTechnical.map((skill, i) => (
+        <div aria-hidden={i >= technicalSkills.length ? "true" : undefined} class="flex items-center gap-3 px-5 py-2.5 rounded-full border border-border/40 bg-surface/60 hover:bg-surface hover:border-primary/50 transition-colors group cursor-default whitespace-nowrap shadow-sm hover:shadow-[0_0_20px_rgb(var(--color-primary)/0.15)]">
            <div class="w-6 h-6 rounded bg-background flex items-center justify-center border border-primary/30 text-primary group-hover:text-primary transition-colors shadow-[0_0_10px_rgb(var(--color-primary)/0.2)]">
             <Fragment set:html={getTechIcon(skill.name)} />
           </div>
           <span class="text-sm font-display font-medium text-heading group-hover:text-primary transition-all duration-300 group-hover:[text-shadow:0_0_12px_rgb(var(--color-primary)/0.5)]">{skill.name}</span>
-          <span class="text-[10px] font-mono text-muted uppercase tracking-wider pl-3 ml-1 border-l border-border/60">{skill.details}</span>
+          <span class="text-sm text-muted pl-3 ml-1 border-l border-border/60">{skill.details}</span>
         </div>
       ))}
     </div>
@@ -109,13 +115,13 @@ function getLeadershipIcon(name: string): string {
   <!-- Creative Band -->
   <div class="ticker-wrapper" data-ticker>
     <div class="ticker-track reverse">
-      {doubleCreative.map((skill) => (
-        <div class="flex items-center gap-3 px-5 py-2.5 rounded-full border border-border/40 bg-surface/60 hover:bg-surface hover:border-primary/50 transition-colors group cursor-default whitespace-nowrap shadow-sm hover:shadow-[0_0_20px_rgb(var(--color-primary)/0.15)]">
+      {doubleCreative.map((skill, i) => (
+        <div aria-hidden={i >= creativeSkills.length ? "true" : undefined} class="flex items-center gap-3 px-5 py-2.5 rounded-full border border-border/40 bg-surface/60 hover:bg-surface hover:border-primary/50 transition-colors group cursor-default whitespace-nowrap shadow-sm hover:shadow-[0_0_20px_rgb(var(--color-primary)/0.15)]">
            <div class="w-6 h-6 rounded-full bg-background flex items-center justify-center border border-border/50 text-muted group-hover:text-primary transition-colors">
             <Fragment set:html={getCreativeIcon(skill.name)} />
           </div>
           <span class="text-sm font-display font-medium text-heading group-hover:text-primary transition-all duration-300 group-hover:[text-shadow:0_0_12px_rgb(var(--color-primary)/0.5)]">{skill.name}</span>
-          <span class="text-[10px] font-mono text-muted uppercase tracking-wider pl-3 ml-1 border-l border-border/60">{(skill as any).evidence}</span>
+          <span class="text-sm text-muted pl-3 ml-1 border-l border-border/60">{(skill as any).evidence}</span>
         </div>
       ))}
     </div>
@@ -124,13 +130,13 @@ function getLeadershipIcon(name: string): string {
   <!-- Leadership Band -->
   <div class="ticker-wrapper" data-ticker>
     <div class="ticker-track">
-      {doubleLeadership.map((skill) => (
-        <div class="flex items-center gap-3 px-5 py-2.5 rounded-full border border-border/40 bg-surface/60 hover:bg-surface hover:border-primary/50 transition-colors group cursor-default whitespace-nowrap shadow-sm hover:shadow-[0_0_20px_rgb(var(--color-primary)/0.15)]">
+      {doubleLeadership.map((skill, i) => (
+        <div aria-hidden={i >= softSkills.length ? "true" : undefined} class="flex items-center gap-3 px-5 py-2.5 rounded-full border border-border/40 bg-surface/60 hover:bg-surface hover:border-primary/50 transition-colors group cursor-default whitespace-nowrap shadow-sm hover:shadow-[0_0_20px_rgb(var(--color-primary)/0.15)]">
            <div class="w-6 h-6 flex items-center justify-center text-muted group-hover:text-primary transition-colors">
             <Fragment set:html={getLeadershipIcon(skill.name)} />
           </div>
           <span class="text-sm font-display font-medium text-heading group-hover:text-primary transition-all duration-300 group-hover:[text-shadow:0_0_12px_rgb(var(--color-primary)/0.5)]">{skill.name}</span>
-          <span class="text-[10px] font-mono text-muted uppercase tracking-wider pl-3 ml-1 border-l border-border/60">{(skill as any).evidence}</span>
+          <span class="text-sm text-muted pl-3 ml-1 border-l border-border/60">{(skill as any).evidence}</span>
         </div>
       ))}
     </div>
@@ -139,9 +145,9 @@ function getLeadershipIcon(name: string): string {
 </div>
 
 <!-- Philosophy Section -->
-<div class="mt-8 max-w-5xl mx-auto px-4 text-center">
-  <p class="text-sm text-muted leading-relaxed font-mono">
-    <span class="text-primary font-semibold">The Cognitive Core:</span> True engineering isn't just about syntax; it's about <span class="text-heading text-primary">systems-level adaptability</span> and cross-domain learning. Whether I am optimizing PI controllers for hardware motors or crafting psychological UI states in Figma, the underlying logic is identical. <span class="italic text-heading">For example:</span> Debugging a PCB trace uses the exact same rigorous analytical mindset as color grading a video in Premiere Pro: it's all about mastering the flow of signals, whether electrical or visual.
+<div class="mt-10 max-w-3xl mx-auto px-4 text-center">
+  <p class="text-base text-text leading-relaxed">
+    One habit runs through all of it: <span class="text-heading font-medium">understand the whole system, then follow the signal.</span> Tuning a PI controller for a motor and shaping UI states in Figma take the same kind of thinking. Debugging a PCB trace and colour-grading a video in Premiere Pro both come down to controlling a flow of signals, electrical or visual.
   </p>
 </div>
 
@@ -226,7 +232,22 @@ function getLeadershipIcon(name: string): string {
     requestAnimationFrame(loop);
   }
 
+  function initTickerToggle() {
+    const btn = document.querySelector<HTMLButtonElement>('[data-ticker-toggle]');
+    if (!btn || (btn as any)._init) return;
+    (btn as any)._init = true;
+    const root = btn.parentElement?.nextElementSibling as HTMLElement | null;
+    btn.addEventListener('click', () => {
+      const paused = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(paused));
+      root?.classList.toggle('tickers-paused', paused);
+      const label = btn.querySelector('[data-ticker-label]');
+      if (label) label.textContent = paused ? 'Play skills' : 'Pause skills';
+    });
+  }
+
   initTickers();
   initTape();
-  document.addEventListener('astro:page-load', () => { initTickers(); initTape(); });
+  initTickerToggle();
+  document.addEventListener('astro:page-load', () => { initTickers(); initTape(); initTickerToggle(); });
 </script>

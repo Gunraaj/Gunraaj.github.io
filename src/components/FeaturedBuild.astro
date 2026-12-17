@@ -19,10 +19,10 @@ const features = [
 ];
 ---
 
-<div class="featured-build scroll-reveal mb-16" data-featured>
+<div class="featured-build mb-16" data-featured>
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
     <div>
-      <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-primary mb-3">
+      <span class="inline-flex items-center gap-2 text-sm font-medium text-primary mb-3">
         <span class="relative flex w-2 h-2">
           <span class="absolute inset-0 rounded-full bg-primary/60 motion-safe:animate-ping"></span>
           <span class="relative w-2 h-2 rounded-full bg-primary"></span>
@@ -33,7 +33,7 @@ const features = [
       <p class="text-lg text-text mt-2 max-w-xl">A calm focus and study workspace. One project, one task, one moment at a time.</p>
       <div class="flex flex-wrap gap-2 mt-4">
         {project.tools.map((t) => (
-          <span class="px-2 py-1 text-[10px] font-mono text-muted uppercase tracking-widest border border-border/40 bg-surface/50 rounded">{t}</span>
+          <span class="px-2 py-1 text-xs font-mono text-muted uppercase tracking-widest border border-border/40 bg-surface/50 rounded">{t}</span>
         ))}
       </div>
     </div>
@@ -96,7 +96,7 @@ const features = [
       ))}
       <div class="glass-card p-6 sm:col-span-2 flex flex-col justify-between">
         <div>
-          <p class="text-xs font-mono uppercase tracking-[0.2em] text-primary mb-3">Why I built it</p>
+          <p class="text-sm font-medium text-primary mb-3">Why I built it</p>
           <p class="text-text leading-relaxed">{project.details.problem}</p>
           <ol class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-3">
             {[

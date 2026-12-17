@@ -154,6 +154,7 @@ const primaryNav = [
       document.getElementById('theme-toggle-dark-icon')?.classList.toggle('hidden', isDark);
       document.getElementById('theme-toggle-light-icon-mobile')?.classList.toggle('hidden', !isDark);
       document.getElementById('theme-toggle-dark-icon-mobile')?.classList.toggle('hidden', isDark);
+      ['theme-toggle','theme-toggle-mobile'].forEach(id => document.getElementById(id)?.setAttribute('aria-pressed', String(isDark)));
     }
     updateIcons();
 

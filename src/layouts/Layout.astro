@@ -53,13 +53,36 @@ const {
 		<!-- JSON-LD Structured Data -->
 		<script type="application/ld+json" set:html={JSON.stringify({
 			"@context": "https://schema.org",
-			"@type": "Person",
-			"name": siteConfig.profile.name,
-			"jobTitle": siteConfig.profile.title,
-			"url": Astro.site || Astro.url.origin,
-			"sameAs": [
-				siteConfig.profile.social.linkedin,
-				siteConfig.profile.social.github
+			"@graph": [
+				{
+					"@type": "Person",
+					"@id": new URL('/#person', Astro.site || Astro.url.origin).href,
+					"name": siteConfig.profile.name,
+					"alternateName": "Gunraaj Singh Purba",
+					"jobTitle": siteConfig.profile.title,
+					"description": siteConfig.profile.identityLine,
+					"url": new URL('/', Astro.site || Astro.url.origin).href,
+					"image": new URL('/profile-720.jpg', Astro.site || Astro.url.origin).href,
+					"alumniOf": { "@type": "CollegeOrUniversity", "name": "Pandit Deendayal Energy University" },
+					"knowsAbout": ["EV powertrain modelling", "Control systems", "MATLAB/Simulink", "Power electronics", "Computer vision", "Python", "TypeScript", "React"],
+					"sameAs": [siteConfig.profile.social.linkedin, siteConfig.profile.social.github]
+				},
+				{
+					"@type": "WebSite",
+					"name": "Gunraaj Singh",
+					"url": new URL('/', Astro.site || Astro.url.origin).href,
+					"author": { "@id": new URL('/#person', Astro.site || Astro.url.origin).href }
+				},
+				{
+					"@type": "SoftwareApplication",
+					"name": "KAIRO",
+					"applicationCategory": "ProductivityApplication",
+					"operatingSystem": "Web",
+					"url": "https://kairo.makekairo.workers.dev",
+					"description": "A local-first focus and study app: Pomodoro dial, folder-tree tasks, ambient sound studio, flashcards and a year-long focus record.",
+					"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+					"author": { "@id": new URL('/#person', Astro.site || Astro.url.origin).href }
+				}
 			]
 		})} />
 
@@ -67,8 +90,8 @@ const {
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<!-- Non-blocking: fonts swap in after first paint instead of delaying it -->
-		<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-		<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" /></noscript>
+		<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+		<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
 
 		<ViewTransitions />
 
@@ -434,14 +457,14 @@ const {
 	h2,
 	h3,
 	h4 {
-		font-family: "Space Grotesk", sans-serif;
+		font-family: "Inter", system-ui, sans-serif;
 		letter-spacing: -0.02em;
 	}
 	.font-display {
 		font-family: "Instrument Serif", serif;
 	}
 	.font-heading {
-		font-family: "Space Grotesk", sans-serif;
+		font-family: "Inter", system-ui, sans-serif;
 	}
 
 	.scroll-reveal {

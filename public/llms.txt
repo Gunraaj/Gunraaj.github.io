@@ -1,0 +1,16 @@
+# Gunraaj Singh
+
+> Electrical engineering student at Pandit Deendayal Energy University (B.Tech, expected 2027). Builds EV powertrain models, control systems and AI-assisted engineering tools.
+
+## Key pages
+- [Home](https://gunraaj.github.io/): about, resume, projects and skills
+- [Projects](https://gunraaj.github.io/projects/): all case studies
+- [KAIRO case study](https://gunraaj.github.io/projects/kairo-ai-productivity/): local-first focus and study app, live at https://kairo.makekairo.workers.dev
+- [BGauss R&D internship](https://gunraaj.github.io/projects/bgauss-ev-systems-internship/): EV acceleration model, 0.19 s MAE on 6 real checkpoints
+- [PM-BLDC motor control](https://gunraaj.github.io/projects/pm-bldc-motor-control/): ANN controller (3-8-1, about 25,000 samples) vs PI, simulated
+- [Vision-Based Vibration Analysis](https://gunraaj.github.io/projects/vibration-analysis-system/): Lucas-Kanade optical flow and FFT, 0.41-4.38% of commanded frequency across six clips
+- [CV (PDF)](https://gunraaj.github.io/resume.pdf)
+
+## Contact
+- LinkedIn: https://www.linkedin.com/in/gunraaj-singh/
+- GitHub: https://github.com/Gunraaj

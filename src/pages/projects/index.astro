@@ -8,7 +8,7 @@ const allProjects = siteConfig.projects.filter(p => p.enabled);
 const allTags = Array.from(new Set(allProjects.flatMap(p => p.domainTags))).sort();
 ---
 
-<Layout title="Projects">
+<Layout title="Projects" description="Case studies by Gunraaj Singh: EV powertrain modelling, motor control, computer-vision vibration analysis, KAIRO and design work.">
   <Section title="All Projects" level="h1" class="min-h-screen pt-24">
     <div class="mb-10">
       <h2 class="text-muted mb-4 font-medium">Filter by domain</h2>
