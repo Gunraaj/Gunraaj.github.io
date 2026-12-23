@@ -12,14 +12,14 @@ import { siteConfig } from "../content/site";
   <div class="scope-sweep" aria-hidden="true"></div>
 
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10 w-full pt-24 pb-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8 items-stretch">
-      <div class="lg:col-span-8 flex flex-col justify-center">
-        <p class="inline-flex items-center gap-2 mb-6 animate-fade-in-up">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-8 items-stretch">
+      <div class="md:col-span-12 lg:col-span-8 flex flex-col justify-center md:contents lg:flex">
+        <p class="md:col-span-12 inline-flex items-center gap-2 mb-6 md:mb-0 lg:mb-6 animate-fade-in-up">
           <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
           <span id="typewriter-text" class="text-sm font-mono text-muted min-h-[1.25rem]"></span>
         </p>
 
-        <div class="signal" data-signal>
+        <div class="md:col-span-12"><div class="signal" data-signal>
           <h1 class="hero-name font-display text-heading">
             <span data-signal-word>{siteConfig.profile.name.split(' ')[0]}</span>
             <span data-signal-word class="text-primary">{siteConfig.profile.name.split(' ')[1]}</span>
@@ -30,8 +30,9 @@ import { siteConfig } from "../content/site";
         <p class="mt-3 font-mono text-xs text-muted signal-readout" aria-hidden="true">
           tracking error <span data-signal-error class="text-primary">0.0</span> px. Push the name and the loop brings it back.
         </p>
+        </div>
 
-        <div class="mt-8 animate-fade-in-up delay-200">
+        <div class="md:col-span-7 md:self-center lg:mt-8 animate-fade-in-up delay-200">
           <h2 class="text-2xl sm:text-3xl font-display text-heading">{siteConfig.profile.title}</h2>
           <p class="text-base text-text max-w-xl mt-2 leading-relaxed">{siteConfig.profile.identityLine}</p>
           <div class="flex flex-wrap gap-3 mt-6">
@@ -44,9 +45,9 @@ import { siteConfig } from "../content/site";
         </div>
       </div>
 
-      <div class="lg:col-span-4 relative h-96 lg:h-auto lg:min-h-[calc(100svh-9rem)] rounded-2xl overflow-hidden border border-border/60 animate-fade-in-up delay-200">
+      <div class="md:col-span-5 lg:col-span-4 relative h-96 md:h-auto md:min-h-[22rem] lg:min-h-[max(30rem,calc(100svh-9rem))] rounded-2xl overflow-hidden border border-border/60 animate-fade-in-up delay-200">
         <picture class="absolute inset-0">
-          <source type="image/webp" srcset="/profile-400.webp 400w, /profile-720.webp 720w" sizes="(min-width: 1024px) 400px, 100vw" />
+          <source type="image/webp" srcset="/profile-400.webp 400w, /profile-720.webp 720w" sizes="(min-width: 768px) 40vw, 100vw" />
           <img src="/profile-720.jpg" width="720" height="960" alt={`${siteConfig.profile.name} speaking at a podium at PDEU`} class="w-full h-full object-cover object-[62%_28%]" loading="eager" fetchpriority="high" decoding="async" />
         </picture>
       </div>
@@ -108,8 +109,15 @@ import { siteConfig } from "../content/site";
 <style>
   .signal { position: relative; touch-action: pan-y; }
   .signal canvas { position: absolute; left: 0; pointer-events: none; }
-  .hero-name { font-size: clamp(5rem, min(20vw, calc((100svh - 29rem) / 1.7)), 16rem); line-height: 0.86; padding-bottom: 0.2em; letter-spacing: -0.02em; font-weight: 400; margin: 0; }
-  .hero-name span { display: block; width: fit-content; }
+  /* Sized by width first, so zoom, side panels and short windows never shrink the name */
+  .hero-name { display: flex; flex-direction: column; font-size: min(28vw, 13rem); line-height: 0.86; letter-spacing: -0.02em; font-weight: 400; margin: 0; padding-bottom: 0.2em; }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .hero-name { flex-direction: row; column-gap: 0.22em; font-size: calc((100vw - 4rem) / 5.3); }
+  }
+  @media (min-width: 1024px) {
+    .hero-name { font-size: clamp(9rem, min(18vw, calc((100svh - 29rem) / 1.7)), 16rem); }
+  }
+  .hero-name span { display: block; width: fit-content; white-space: nowrap; }
   .signal.is-live .hero-name { color: transparent; }
   .signal.is-live .hero-name span { color: transparent; }
   .signal-readout { visibility: hidden; }

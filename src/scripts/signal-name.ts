@@ -49,8 +49,10 @@ export function initSignalName(): (() => void) | undefined {
     const step = W < 500 ? 3 : 4;
     dot = step * 0.86;
     const pts: number[] = [];
+    const spans: [number, number][] = [];
     words.forEach((word, w) => {
       const r = word.getBoundingClientRect();
+      spans[w] = [r.left - box.left, r.width || 1];
       const cs = getComputedStyle(word);
       o.clearRect(0, 0, W, H);
       o.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
@@ -75,7 +77,8 @@ export function initSignalName(): (() => void) | undefined {
     for (let i = 0; i < n; i++) {
       tx[i] = pts[i * 3];
       ty[i] = pts[i * 3 + 1];
-      group[i] = pts[i * 3 + 2] === 0 ? 0 : 1 + Math.min(7, Math.floor((tx[i] / W) * 11));
+      const w = pts[i * 3 + 2];
+      group[i] = w === 0 ? 0 : 1 + Math.max(0, Math.min(7, Math.floor(((tx[i] - spans[w][0]) / spans[w][1]) * 8)));
       x[i] = tx[i];
       if (scatter) {
         // a noisy sine across the box, released left to right like a scope sweep
@@ -157,10 +160,11 @@ export function initSignalName(): (() => void) | undefined {
   root.addEventListener("pointerleave", leave);
   root.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") leave(); });
 
-  let width = root.clientWidth;
+  const shape = () => `${root.clientWidth}x${root.clientHeight}`;
+  let size = shape();
   const ro = new ResizeObserver(() => {
-    if (!started || root.clientWidth === width) return;
-    width = root.clientWidth;
+    if (!started || shape() === size) return;
+    size = shape();
     build(false);
     draw();
   });
