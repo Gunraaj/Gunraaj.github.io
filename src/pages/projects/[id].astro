@@ -1,4 +1,5 @@
 ---
+import ProjectVisual from "../../components/ProjectVisual.astro";
 import Layout from "../../layouts/Layout.astro";
 import { siteConfig } from "../../content/site";
 
@@ -89,6 +90,12 @@ const { project } = Astro.props;
                     }
                 </div>
             </div>
+
+            {!project.media && (
+                <div class="mb-16 rounded-2xl overflow-hidden border border-border">
+                    <ProjectVisual id={project.id} />
+                </div>
+            )}
 
             <!-- TL;DR Executive Summary Block -->
             <div

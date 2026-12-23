@@ -104,7 +104,7 @@ const spotlight = siteConfig.projects.find((p) => p.enabled && p.media?.film);
         <p class="text-sm text-muted max-w-sm">Interdisciplinary case studies with methodology, results, and working code.</p>
       </div>
       {spotlight && <FeaturedBuild project={spotlight} />}
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {siteConfig.projects.filter(p => p.enabled && p !== spotlight).map((project) => (
           <div>
             <ProjectCard project={project} />

@@ -1,5 +1,6 @@
 ---
 import type { Project } from '../content/site';
+import ProjectVisual from './ProjectVisual.astro';
 
 interface Props {
   project: Project;
@@ -7,86 +8,44 @@ interface Props {
 
 const { project } = Astro.props;
 
-const bgIcons = {
-  "bgauss-ev-systems-internship": `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>`,
-  "vibration-analysis-system": `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" /><path fill-rule="evenodd" d="M1.323 11.447C2.811 6.976 7.028 3.75 12.001 3.75c4.97 0 9.185 3.223 10.675 7.69.12.362.12.752 0 1.113-1.487 4.471-5.705 7.697-10.677 7.697-4.97 0-9.186-3.223-10.675-7.69a1.762 1.762 0 0 1 0-1.113ZM17.25 12a5.25 5.25 0 1 1-10.5 0 5.25 5.25 0 0 1 10.5 0Z" clip-rule="evenodd" /></svg>`,
-  "pm-bldc-motor-control": `<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M11.078 2.25c-.917 0-1.699.663-1.85 1.567L9.05 4.889c-.02.12-.115.26-.297.348a7.493 7.493 0 0 0-.986.57c-.166.115-.334.126-.45.083L6.3 5.508a1.875 1.875 0 0 0-2.282.819l-.922 1.597a1.875 1.875 0 0 0 .432 2.385l1.046.85c.12.098.15.21.15.344v.041c0 .134-.03.246-.15.344l-1.046.85a1.875 1.875 0 0 0-.432 2.385l.922 1.597a1.875 1.875 0 0 0 2.282.818l1.019-.382c.115-.043.283-.031.45.082.31.214.641.405.986.57.182.088.277.228.297.35l.178 1.071c.151.904.933 1.567 1.85 1.567h1.844c.916 0 1.699-.663 1.85-1.567l.178-1.072c.02-.12.114-.26.297-.349.345-.165.676-.356.986-.57.167-.114.335-.125.45-.082l1.02.382a1.875 1.875 0 0 0 2.28-.819l.923-1.597a1.875 1.875 0 0 0-.432-2.385l-1.046-.85c-.119-.098-.15-.21-.15-.344v-.041c0-.134.031-.246.15-.344l1.046-.85a1.875 1.875 0 0 0 .432-2.385l-.922-1.597a1.875 1.875 0 0 0-2.282-.818l-1.02.382c-.114.043-.282.031-.449-.083a7.49 7.49 0 0 0-.986-.57c-.183-.087-.277-.227-.297-.348l-.179-1.072a1.875 1.875 0 0 0-1.85-1.567h-1.843ZM12 15.75a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5Z" clip-rule="evenodd" /></svg>`,
-  "kairo-ai-productivity": `<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M9.315 7.584C12.195 3.883 16.695 1.5 21.75 1.5a.75.75 0 0 1 .75.75c0 5.056-2.383 9.555-6.084 12.436A11.89 11.89 0 0 1 21.75 22.5a.75.75 0 0 1-.75.75c-5.056 0-9.555-2.383-12.436-6.084A11.89 11.89 0 0 1 2.25 22.5a.75.75 0 0 1-.75-.75c0-5.056 2.383-9.555 6.084-12.436A11.89 11.89 0 0 1 2.25 1.5a.75.75 0 0 1 .75-.75c5.056 0 9.555 2.383 12.436 6.084Z" clip-rule="evenodd" /></svg>`,
-  "synchronous-buck-converter": `<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M14.615 1.595a.75.75 0 0 1 .359.852L12.982 9.75h7.268a.75.75 0 0 1 .548 1.262l-10.5 11.25a.75.75 0 0 1-1.272-.71l1.992-7.302H3.75a.75.75 0 0 1-.548-1.262l10.5-11.25a.75.75 0 0 1 .913-.143Z" clip-rule="evenodd" /></svg>`,
-  "design-direction-anirveda": `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.158 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.713ZM19.757 8.33l-3.712-3.712-8.4 8.4a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32l8.4-8.4Z" /><path d="M5.25 5.25a3 3 0 0 0-3 3v10.5a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3V13.5a.75.75 0 0 0-1.5 0v5.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5V8.25a1.5 1.5 0 0 1 1.5-1.5h5.25a.75.75 0 0 0 0-1.5H5.25Z" /></svg>`,
-  "ecopoints-sustainability": `<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM2.84 11.5a9.01 9.01 0 0 1 5.37-7.46A2.25 2.25 0 0 0 9.25 6v.44a.75.75 0 0 1-.75.75h-1a.75.75 0 0 0-.75.75v1A.75.75 0 0 1 6 9.69v.81a.75.75 0 0 0 .75.75h2.5a.75.75 0 0 0 .75-.75V8.5h2.25a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 0 .75.75h1.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 0 .75.75h.5a.75.75 0 0 1 .75.75v2A9.015 9.015 0 0 1 12 20.25a9.015 9.015 0 0 1-9.16-8.75Z" clip-rule="evenodd" /></svg>`,
-  "pmsm-temp-control": `<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 0 0-1.071-.136 9.742 9.742 0 0 0-3.539 6.177A7.547 7.547 0 0 1 6.648 6.61a.75.75 0 0 0-1.152-.082A9 9 0 1 0 15.68 4.534a7.46 7.46 0 0 1-2.717-2.248ZM15.75 14.25a3.75 3.75 0 1 1-7.313-1.172c.628.465 1.35.81 2.133 1a5.99 5.99 0 0 1 1.925-3.545 3.75 3.75 0 0 1 3.255 3.717Z" clip-rule="evenodd" /></svg>`
-};
-
-const defaultIcon = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.378 1.602a.75.75 0 0 0-.756 0L3 6.632l9 5.25 9-5.25-8.622-5.03ZM21.75 7.93l-9 5.25v9l8.628-5.032a.75.75 0 0 0 .372-.648V7.93ZM11.25 22.18v-9l-9-5.25v8.57a.75.75 0 0 0 .372.648l8.628 5.033Z" /></svg>`;
-const bgIcon = bgIcons[project.id as keyof typeof bgIcons] || defaultIcon;
 const caseStudy = `/projects/${project.id}`;
+const results: Record<string, [string, string]> = {
+  "bgauss-ev-systems-internship": ["0.19 s", "acceleration model error on 6 real checkpoints"],
+  "vibration-analysis-system": ["0.41-4.38%", "of the set frequency, across six clips"],
+  "pm-bldc-motor-control": ["20 ms", "rise, 0% overshoot in simulation; limited at 1200-1500 RPM"],
+  "design-direction-anirveda": ["2024-25", "one identity across the committee term"],
+};
+const result = results[project.id];
 // The whole card already opens the case study, so only list links that go elsewhere.
 const externalLinks = project.links.filter((l) => !l.url.startsWith('/projects/'));
 ---
 
-<article class="project-card relative group flex flex-col h-full cursor-pointer">
-  <div class="relative items-start justify-between flex-1 flex flex-col bg-surface/20 hover:bg-surface/40 rounded-2xl border border-border/40 hover:border-primary/30 p-6 sm:p-8 transition-colors duration-300 tilt-card-inner overflow-hidden">
-
-    <!-- Background Artifact -->
-    <div class="absolute -right-16 -bottom-16 w-64 h-64 text-primary/5 group-hover:text-primary/10 pointer-events-none z-0 -rotate-12">
-      <Fragment set:html={bgIcon} />
-    </div>
-
-    <!-- Content (z-10) -->
-    <div class="relative z-10 w-full flex flex-col h-full">
-      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-6 w-full gap-4">
-      <h3 class="text-2xl font-display font-medium text-heading group-hover:text-primary transition-colors">
-        <a href={caseStudy} class="after:absolute after:inset-0 after:z-0 after:content-[''] after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary">
-          {project.title}
-        </a>
-      </h3>
-    </div>
-    
-    <div class="flex flex-wrap gap-2 mb-6">
-      {project.domainTags.map((tag) => (
-        <span class="px-2 py-1 text-xs font-mono text-muted border border-border/40 bg-surface/50 rounded">
-          {tag}
-        </span>
-      ))}
-    </div>
-    
-    <p class="text-base text-text leading-relaxed mb-8 flex-grow">
-      {project.shortDescription}
-    </p>
-    
-    {project.highlights.length > 0 && (
-      <ul class="space-y-2 mb-8 border-l border-primary/20 pl-3">
-        {project.highlights.slice(0, 3).map((highlight) => (
-          <li class="text-sm text-text leading-relaxed flex items-start gap-2">
-            <span class="mt-2 w-1 h-1 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
-            <span>{highlight}</span>
-          </li>
-        ))}
-      </ul>
+<article class="project-card relative group flex flex-col h-full cursor-pointer rounded-2xl border border-border/60 bg-surface overflow-hidden hover:border-primary/50 transition-colors duration-300">
+  <ProjectVisual id={project.id} />
+  <div class="flex-1 flex flex-col p-6 border-t border-border/60">
+    <h3 class="text-3xl font-display text-heading leading-tight group-hover:text-primary transition-colors">
+      <a href={caseStudy} class="after:absolute after:inset-0 after:z-10 after:content-[''] after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary">
+        {project.title}
+      </a>
+    </h3>
+    {result && (
+      <p class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span class="text-4xl font-display text-primary">{result[0]}</span>
+        <span class="text-sm text-text">{result[1]}</span>
+      </p>
     )}
-
-    <div class="mt-auto pt-5 w-full border-t border-border/40 flex items-center justify-between">
-      <div class="flex flex-wrap gap-x-5 gap-y-2">
-        <span class="text-sm font-medium text-primary flex items-center gap-1" aria-hidden="true">
-          Case study
-          <svg class="w-3 h-3 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-        </span>
-        {externalLinks.map((link) => (
-          <a
-            href={link.url}
-            target={link.url.startsWith('http') ? "_blank" : "_self"}
-            rel={link.url.startsWith('http') ? "noopener noreferrer" : ""}
-            class="relative z-20 text-sm font-medium text-heading hover:text-primary transition-colors flex items-center gap-1"
-          >
-            {link.label}
-            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </a>
-        ))}
-      </div>
-    </div>
+    <ul class="flex flex-wrap gap-2 mt-4">
+      {project.domainTags.slice(0, 3).map((tag) => (
+        <li class="px-2 py-1 text-xs font-mono text-muted border border-border/60 rounded">{tag}</li>
+      ))}
+    </ul>
+    <div class="mt-auto pt-5 flex flex-wrap gap-x-5 gap-y-2">
+      <span class="text-sm font-medium text-primary" aria-hidden="true">Case study →</span>
+      {externalLinks.map((link) => (
+        <a href={link.url} target={link.url.startsWith('http') ? "_blank" : "_self"} rel="noopener noreferrer" class="relative z-20 text-sm font-medium text-heading hover:text-primary transition-colors">
+          {link.label}
+        </a>
+      ))}
     </div>
   </div>
 </article>
