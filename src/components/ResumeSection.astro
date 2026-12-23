@@ -61,7 +61,7 @@ const years = [2024, 2025, 2026, 2027];
         <span class="ch">{c}</span>
         <div class="lane">
           {roles.filter((x) => x.ch === c).map((x) => (
-            <button type="button" class:list={["pulse", { flip: pct(x.from) > 68 }]} style={`left:${pct(x.from)}%;width:${pct(x.to) - pct(x.from)}%`} data-role={x.id} aria-pressed={x.id === first.id ? "true" : "false"} aria-controls={x.id} aria-label={`${x.title}, ${x.org}, ${x.period}`}>
+            <button type="button" class:list={["pulse", { flip: pct(x.from) > 68 }]} style={`left:${pct(x.from)}%;width:${pct(x.to) - pct(x.from)}%`} data-role={x.id} aria-pressed={x.id === first.id ? "true" : "false"} aria-controls={x.id} aria-label={`${x.short}: ${x.title}, ${x.org}, ${x.period}`}>
               <span class="tag">{x.short}</span>
             </button>
           ))}
